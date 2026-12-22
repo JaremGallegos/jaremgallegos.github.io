@@ -16,7 +16,7 @@ export const experiencia: Hoja = {
   ".resultado": { lineHeight: 1.25, marginTop: 7 },
   ".detalle": { position: "relative" },
   ".detalle h4": { fontSize: 16, fontWeight: 600, lineHeight: 1.25 },
-  ".detalle p": { lineHeight: 1.38, marginTop: 4, textWrap: "balance" },
+  ".detalle p": { lineHeight: 1.38, marginTop: 4, textWrap: "pretty" },
   ".medios": { display: "flex", flexWrap: "wrap", gap: 6, marginTop: 8 },
   ".medios>*": { width: 50, height: 38, borderRadius: 3, overflow: "hidden", background: "#24272d", display: "grid", placeItems: "center", fontSize: 11.5, fontWeight: 600 },
   ".medios img": { width: "100%", height: "100%", objectFit: "cover", transition: "transform .25s" },

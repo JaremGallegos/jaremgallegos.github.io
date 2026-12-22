@@ -52,7 +52,6 @@ resultado: { es: Resultado medido, en: Measured result }
 lecciones: { es: Límites y lecciones, en: Limits and lessons }
 antes: { es: Antes, en: Before }
 despues: { es: Después, en: After }
-borrador: { es: Borrador con datos de ejemplo, en: Draft with sample data }
 idioma: { es: Idioma, en: Language }
 camaraLenta: { es: Simulación en cámara lenta, en: Slow-motion simulation }
 sinRed: { es: sin red, en: without network }

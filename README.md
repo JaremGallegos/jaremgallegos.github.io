@@ -36,8 +36,8 @@ Si un texto contiene dos puntos o una coma dentro de `{ }`, ponlo entre comillas
 
 ## Datos de ejemplo
 
-Lo que lleva `ejemplo: true` no es información real. Mientras quede alguno, el sitio
-muestra el aviso "Borrador con datos de ejemplo" y pide a los buscadores que no lo muestren.
+Lo que lleva `ejemplo: true` no es información real. Mientras quede alguno, la página pide a
+los buscadores que no la muestren; no aparece ningún aviso visible.
 Al reemplazar un dato, borra su `ejemplo: true`. `npm run generar` lista los que faltan.
 
 ## Publicar

@@ -50,5 +50,4 @@ export const base: Hoja = {
   ".explica": { background: c.papel, color: c.fondo },
   ".explica h2": { fontWeight: 650, fontStretch: "104%", letterSpacing: "-.026em", lineHeight: 1.06, textWrap: "balance" },
   ".explica p": { fontFamily: letra.lectura, textWrap: "pretty" },
-  ".borrador": { position: "fixed", zIndex: 20, left: "50%", transform: "translateX(-50%)", background: "#24272d", color: c.medio, border: `1px solid ${c.borde}`, borderRadius: 20, padding: "0.3rem 0.9rem", fontSize: 12.5, whiteSpace: "nowrap", pointerEvents: "none" },
 };

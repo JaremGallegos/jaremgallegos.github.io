@@ -31,7 +31,10 @@ export interface Entorno {
 
 const meta = (property: string, content: string) => el("meta", { property, content });
 
-/* Un borrador lleva "noindex": lo peor que puede pasarle a un dato de ejemplo es salir en Google. */
+/*
+ * Con datos de ejemplo la página lleva "noindex". No se ve, pero evita que un
+ * buscador guarde como tuyo algo que no lo es. Se va solo con el último ejemplo.
+ */
 const cabeza = ({ perfil: p, ejemplos }: Contenido, nombre: string, { inicio, version, url }: Entorno) =>
   el("head", {},
     el("meta", { charset: "utf-8" }),
@@ -56,7 +59,6 @@ const cuerpo = (c: Contenido, nombre: string, ui: Ui) =>
     articulos(c.articulos, nombre, ui),
     el("nav", { class: "pestanas" }, SECCIONES.map((s) => el("a", { href: `#${s}`, "data-pestana": s }, icono(s), ui(s)))),
     c.proyectos.map((p) => modal(p, ui)), visorImagen(ui),
-    c.ejemplos.length > 0 && el("p", { class: "borrador" }, ui("borrador")),
     el("div", { id: "textos", hidden: true }, ["copiado", ...TEXTOS_DE_DIBUJO].map((k) => el("span", { "data-texto": k }, ui(k)))));
 
 export function pagina(c: Contenido, entorno: Entorno): string {

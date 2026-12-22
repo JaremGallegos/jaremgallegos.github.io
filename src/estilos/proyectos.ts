@@ -24,7 +24,7 @@ export const proyectos: Hoja = {
   ".alerta": { color: c.rojo },
   ".tarjeta .cuerpo": { display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: 20 },
   ".tarjeta h3": { fontWeight: 650, fontStretch: "108%", letterSpacing: "-.02em", lineHeight: 1.1 },
-  ".tarjeta p": { color: c.medio, marginTop: 6, textWrap: "balance" },
+  ".tarjeta p": { color: c.medio, marginTop: 6, textWrap: "pretty" },
   ".tarjeta .herramientas": { fontFamily: letra.codigo, fontSize: 12, color: c.suave, marginTop: 8 },
   ".play": { width: 60, height: 60, flex: "none", borderRadius: "50%", background: c.naranja, color: c.fondo, display: "grid", placeItems: "center", transition: "box-shadow .2s" },
   ".play:hover": { boxShadow: "0 0 0 .45rem rgba(240,138,44,.28)" },

@@ -40,12 +40,13 @@ export const computadora = cuando(ESCRITORIO, {
   ".estudios": { borderTop: `1px solid ${c.linea}`, padding: "0.875rem 0 0 0.375rem", marginLeft: -6 },
   ".estudios li": { ...perfil[".estudios li"], fontSize: 13, paddingBottom: 11 },
   ".estudios li:first-child .titulo": { fontWeight: 600, fontSize: 14 },
+  ".estudios .titulo": { ...perfil[".estudios .titulo"], maxWidth: 200 },
   ".estudios .dato": { fontSize: 12.5 },
   ".acciones": { flex: "none", marginTop: 14 },
   ".contacto": { ...perfil[".contacto"], marginTop: 14, fontSize: 13 },
   ".contacto .icono": { display: "none" },
 
-  ".frase": { fontSize: 21, lineHeight: 1.32, marginBottom: 20, textWrap: "balance" },
+  ".frase": { fontSize: 21, lineHeight: 1.32, marginBottom: 20, textWrap: "pretty" },
   ".empresa h3": { ...experiencia[".empresa h3"], fontSize: 13 },
   ".puesto": { display: "grid", gridTemplateColumns: "8.625rem minmax(0,1fr)", gap: 28 },
   ".cifra": { ...experiencia[".cifra"], fontSize: 62 },
@@ -122,5 +123,4 @@ export const computadora = cuando(ESCRITORIO, {
   "body.grande .articulos": { gridTemplateColumns: "3.25rem minmax(0,1fr)" },
   "body.grande .lateral": { display: "none" },
   "body.grande .hoja": { maxWidth: 860 },
-  ".borrador": { ...base[".borrador"], bottom: 10 },
 });

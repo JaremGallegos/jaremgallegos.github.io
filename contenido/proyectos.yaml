@@ -76,3 +76,88 @@
       nombre: { es: Video del proyecto, en: Project video }
       titulo: { es: Todos los caminos trabajan a la vez., en: Every path works at once. }
       texto: { es: "Si un equipo central cae, el tráfico ya tiene otro por donde ir.", en: "If a core device fails, traffic already has another way through." }
+# Datos de prueba para ver el scroll. Bórralos cuando tengas los tuyos.
+- id: prueba-1
+  nombre: { es: Proyecto de prueba 1, en: Test project 1 }
+  resumen: { es: Texto de prueba para comprobar cómo se desplaza la lista., en: Test text to check how the list scrolls. }
+  pregunta: { es: "¿Pregunta de prueba 1?", en: "Test question 1?" }
+  tipo: industriales
+  sector: mineria
+  herramientas: []
+  simulacion: subestacion
+  ejemplo: true
+  documentos:
+    - clase: video
+      nombre: { es: Video del proyecto, en: Project video }
+      titulo: { es: Título de prueba., en: Test title. }
+      texto: { es: Texto de prueba., en: Test text. }
+- id: prueba-2
+  nombre: { es: Proyecto de prueba 2, en: Test project 2 }
+  resumen: { es: Texto de prueba para comprobar cómo se desplaza la lista., en: Test text to check how the list scrolls. }
+  pregunta: { es: "¿Pregunta de prueba 2?", en: "Test question 2?" }
+  tipo: redes
+  sector: telecomunicaciones
+  herramientas: []
+  simulacion: fabric
+  ejemplo: true
+  documentos:
+    - clase: video
+      nombre: { es: Video del proyecto, en: Project video }
+      titulo: { es: Título de prueba., en: Test title. }
+      texto: { es: Texto de prueba., en: Test text. }
+- id: prueba-3
+  nombre: { es: Proyecto de prueba 3, en: Test project 3 }
+  resumen: { es: Texto de prueba para comprobar cómo se desplaza la lista., en: Test text to check how the list scrolls. }
+  pregunta: { es: "¿Pregunta de prueba 3?", en: "Test question 3?" }
+  tipo: informacion
+  sector: energia
+  herramientas: []
+  simulacion: cluster
+  ejemplo: true
+  documentos:
+    - clase: video
+      nombre: { es: Video del proyecto, en: Project video }
+      titulo: { es: Título de prueba., en: Test title. }
+      texto: { es: Texto de prueba., en: Test text. }
+- id: prueba-4
+  nombre: { es: Proyecto de prueba 4, en: Test project 4 }
+  resumen: { es: Texto de prueba para comprobar cómo se desplaza la lista., en: Test text to check how the list scrolls. }
+  pregunta: { es: "¿Pregunta de prueba 4?", en: "Test question 4?" }
+  tipo: industriales
+  sector: energia
+  herramientas: []
+  simulacion: subestacion
+  ejemplo: true
+  documentos:
+    - clase: video
+      nombre: { es: Video del proyecto, en: Project video }
+      titulo: { es: Título de prueba., en: Test title. }
+      texto: { es: Texto de prueba., en: Test text. }
+- id: prueba-5
+  nombre: { es: Proyecto de prueba 5, en: Test project 5 }
+  resumen: { es: Texto de prueba para comprobar cómo se desplaza la lista., en: Test text to check how the list scrolls. }
+  pregunta: { es: "¿Pregunta de prueba 5?", en: "Test question 5?" }
+  tipo: redes
+  sector: mineria
+  herramientas: []
+  simulacion: dmz
+  ejemplo: true
+  documentos:
+    - clase: video
+      nombre: { es: Video del proyecto, en: Project video }
+      titulo: { es: Título de prueba., en: Test title. }
+      texto: { es: Texto de prueba., en: Test text. }
+- id: prueba-6
+  nombre: { es: Proyecto de prueba 6, en: Test project 6 }
+  resumen: { es: Texto de prueba para comprobar cómo se desplaza la lista., en: Test text to check how the list scrolls. }
+  pregunta: { es: "¿Pregunta de prueba 6?", en: "Test question 6?" }
+  tipo: informacion
+  sector: telecomunicaciones
+  herramientas: []
+  simulacion: cluster
+  ejemplo: true
+  documentos:
+    - clase: video
+      nombre: { es: Video del proyecto, en: Project video }
+      titulo: { es: Título de prueba., en: Test title. }
+      texto: { es: Texto de prueba., en: Test text. }

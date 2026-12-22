@@ -2,7 +2,7 @@
 # Quita "ejemplo: true" cuando los datos sean tuyos.
 frase:
   fuerte: { es: "Más de 9 años operando redes que no pueden caerse:", en: "9+ years running networks that cannot go down:" }
-  suave: { es: "subestaciones, plantas industriales y centros de datos Tier IV.", en: "substations, industrial plants and Tier IV data centers." }
+  suave: { es: "subestaciones, plantas y centros de datos Tier IV.", en: "substations, industrial plants and Tier IV data centers." }
   ejemplo: true
 empresas:
   - nombre: GridCore Energy Systems
@@ -47,3 +47,28 @@ empresas:
         detalle: { es: Failover BGP automatizado en NOC 24/7., en: Automated BGP failover in a 24/7 NOC. }
         medios:
           - { imagen: fotos/cableado.jpg, texto: { es: Cableado de centro de datos, en: Data center cabling } }
+  # Datos de prueba para ver el scroll. Bórralos cuando tengas los tuyos.
+  - nombre: Empresa de prueba 1
+    periodo: { es: año – año, en: year – year }
+    ejemplo: true
+    puestos:
+      - cargo: { es: Puesto de prueba, en: Test position }
+        cifra: 00%
+        resultado: { es: resultado principal, en: main result }
+        detalle: { es: Texto de prueba para comprobar cómo se desplaza la lista., en: Test text to check how the list scrolls. }
+  - nombre: Empresa de prueba 2
+    periodo: { es: año – año, en: year – year }
+    ejemplo: true
+    puestos:
+      - cargo: { es: Puesto de prueba, en: Test position }
+        cifra: 00%
+        resultado: { es: resultado principal, en: main result }
+        detalle: { es: Texto de prueba para comprobar cómo se desplaza la lista., en: Test text to check how the list scrolls. }
+  - nombre: Empresa de prueba 3
+    periodo: { es: año – año, en: year – year }
+    ejemplo: true
+    puestos:
+      - cargo: { es: Puesto de prueba, en: Test position }
+        cifra: 00%
+        resultado: { es: resultado principal, en: main result }
+        detalle: { es: Texto de prueba para comprobar cómo se desplaza la lista., en: Test text to check how the list scrolls. }

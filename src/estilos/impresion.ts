@@ -9,7 +9,7 @@ import { cuando } from "./hoja.ts";
 export const impresion = cuando("print", {
   html: { fontSize: "11pt", background: "#fff", colorScheme: "light" },
   "body,.articulos": { background: "#fff", color: "#000", padding: 0, height: "auto", display: "block" },
-  ".idioma,.pestanas,.franja,.borrador,.barra,.lateral,.interactivo,.investigacion,.modal,.filtros,.medios,.lista,.play,.escena,.acciones .boton,.foto": { display: "none !important" },
+  ".idioma,.pestanas,.franja,.barra,.lateral,.interactivo,.investigacion,.modal,.filtros,.medios,.lista,.play,.escena,.acciones .boton,.foto": { display: "none !important" },
   ".suave,.tarjeta p,.titulo-formal": { color: "#444" },
   ".portafolio,.columna,.lector,.lector>article": { display: "block !important", height: "auto", maxWidth: "none", overflow: "visible", padding: 0, background: "none" },
   "[data-imprimir=\"articulo\"] .portafolio": { display: "none !important" },
