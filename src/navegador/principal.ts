@@ -14,11 +14,13 @@ import { iniciarProyectos } from "./proyectos.ts";
 import { iniciarReloj } from "./reloj.ts";
 import { iniciarReproductores } from "./reproductor.ts";
 import { iniciarRutas } from "./rutas.ts";
+import { iniciarVisorPdf } from "./visor-pdf.ts";
 
 iniciarIdioma();
 iniciarControles();
 iniciarProyectos();
 iniciarLector();
+iniciarVisorPdf();
 iniciarEscenas();
 iniciarReproductores();
 iniciarCable();

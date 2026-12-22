@@ -83,6 +83,11 @@ export const celular = cuando(MOVIL, {
   ".fila .icono": { gridColumn: 2, gridRow: "1 / 3" },
 
   ".modal": { ...modal[".modal"], width: "100vw", height: "100dvh" },
+  ".visor-pdf": { ...modal[".visor-pdf"], width: "100vw", height: "100dvh" },
+  ".visor-pdf .barra": { ...modal[".visor-pdf .barra"], padding: "0.8rem 0.75rem 0.8rem 1rem", gap: 8 },
+  ".visor-pdf .zoom": { position: "absolute", zIndex: 1, bottom: 18, left: "50%", transform: "translateX(-50%)", background: c.fondo },
+  ".visor-pdf .barra .cerrar,.descargar": { height: 44, padding: "0 0.8rem" },
+  ".visor-pdf .ampliable": { flex: 1, minHeight: 0, padding: "0.5rem 0.5rem 5rem", touchAction: "pan-x pan-y pinch-zoom" },
   ".marco": { ...modal[".marco"], overflowY: "auto", overscrollBehavior: "contain" },
   ".modal .cabecera": { ...modal[".cabecera"], position: "sticky", top: 0, zIndex: 2, background: c.fondo, color: c.claro, padding: "0.8rem 1rem 0.8rem 1.25rem", fontSize: 16 },
   ".modal .cerrar": { ...base[".cerrar"], background: c.claro, color: c.fondo, height: 44, padding: "0 0.95rem", flex: "none" },

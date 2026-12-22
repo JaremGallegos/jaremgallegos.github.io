@@ -2,15 +2,18 @@
  * Columna del perfil.
  */
 import type { Estudio, Perfil } from "../datos/esquemas.ts";
+import type { Bi } from "../nucleo/bi.ts";
 import { el, t, type Hijo } from "../nucleo/elementos.ts";
 import { icono } from "../nucleo/iconos.ts";
 import { marca } from "../nucleo/marcas.ts";
 import { rutaCv } from "../pdf/rutas.ts";
-import { conIcono, descargas, externo, selectorIdioma, type Ui } from "./comunes.ts";
+import { conIcono, externo, selectorIdioma, verPdf, type Ui } from "./comunes.ts";
 
 /* Tamaño del punto de cada estudio. Del sexto en adelante todos miden lo mismo. */
 const PUNTOS = [14, 9, 7, 6, 5];
 const PUNTO_MINIMO = 4;
+
+const tituloCv = ({ nombre, apellido }: Perfil): Bi => ({ es: `CV de ${nombre} ${apellido}`, en: `${nombre} ${apellido} - CV` });
 
 type Certificacion = Perfil["certificaciones"][number];
 
@@ -50,7 +53,7 @@ export function perfil(p: Perfil, estudios: readonly Estudio[], ui: Ui) {
             verificable(e.enlace, "titulo", e.cv?.titulo.es ?? e.titulo.es, t(e.titulo)),
             el("div", { class: "dato suave" }, el("span", {}, [e.lugar, e.promedio].filter(Boolean).join(", ")), e.periodo && el("span", {}, t(e.periodo))))))),
     el("div", { class: "acciones" },
-      descargas("boton", ui("descargarCv"), (l) => rutaCv(p, l)),
+      verPdf("boton", ui("verCv"), (l) => rutaCv(p, l), tituloCv(p)),
       el("div", { class: "contacto suave" },
         conIcono("a", { href: `mailto:${p.correo}`, class: "correo" }, "correo", p.correo),
         red("LinkedIn", p.linkedin), red("GitHub", p.github))));

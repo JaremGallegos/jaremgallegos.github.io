@@ -60,6 +60,8 @@ typst/
 | Cambiar trabajos, proyectos o estudios | `contenido/`: el CV los toma de ahí |
 | Usar otro diseño | Crea un `.typ` en `typst/plantillas` y ponlo en `plantilla:` |
 
+En la página, los botones abren cada documento en una ventana con la opción de descargarlo.
+
 El CV publicado **no incluye nada marcado con `ejemplo: true`**. Para ver la plantilla llena,
 usa `npm run muestra`: deja los PDF en `muestras/`, que no se publica.
 

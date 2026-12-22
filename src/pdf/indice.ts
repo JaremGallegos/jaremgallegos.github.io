@@ -9,12 +9,12 @@ import type { Lector } from "../datos/lector.ts";
 import { leerYaml } from "../datos/yaml.ts";
 import { IDIOMAS, type Idioma } from "../nucleo/bi.ts";
 import { datosArticulo } from "./articulo.ts";
-import type { Compilador } from "./compilador.ts";
+import type { Compilador, Documento } from "./compilador.ts";
 import { esquemaCv, esquemaPdfArticulo } from "./config.ts";
 import { datosCv } from "./cv.ts";
-import { rutaArticulo, rutaCv } from "./rutas.ts";
+import { rutaArticulo, rutaCv, rutaVista } from "./rutas.ts";
 
-export type Pdfs = Record<string, Uint8Array>;
+export type Pdfs = Record<string, Uint8Array | string>;
 export interface OpcionesPdf { hoy: Date; conEjemplos?: boolean }
 
 export function generarPdfs(c: Contenido, lector: Lector, compilador: Compilador, opciones: OpcionesPdf): Pdfs {
@@ -26,10 +26,10 @@ export function generarPdfs(c: Contenido, lector: Lector, compilador: Compilador
     if (!texto) throw new Error(`Falta "${clave}" en contenido/interfaz.yaml`);
     return texto;
   };
-  const deIdioma = (idioma: Idioma): Pdfs => ({
-    [rutaCv(c.perfil, idioma)]: compilador.pdf(cv.plantilla, datosCv(c, cv, { ...opciones, idioma })),
-    ...Object.fromEntries(
-      c.articulos.map((a) => [rutaArticulo(a.id, idioma), compilador.pdf(articulo.plantilla, datosArticulo(a, articulo, autor, idioma, textos))])),
-  });
-  return Object.assign({}, ...IDIOMAS.map(deIdioma));
+  const archivos = (ruta: string, d: Documento): Pdfs => ({ [ruta]: d.pdf, [rutaVista(ruta)]: d.vista });
+  const deIdioma = (idioma: Idioma): Pdfs[] => [
+    archivos(rutaCv(c.perfil, idioma), compilador.documento(cv.plantilla, datosCv(c, cv, { ...opciones, idioma }))),
+    ...c.articulos.map((a) => archivos(rutaArticulo(a.id, idioma), compilador.documento(articulo.plantilla, datosArticulo(a, articulo, autor, idioma, textos)))),
+  ];
+  return Object.assign({}, ...IDIOMAS.flatMap(deIdioma));
 }

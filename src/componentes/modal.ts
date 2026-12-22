@@ -42,3 +42,11 @@ export const modal = (p: Proyecto, ui: Ui) =>
 
 export const visorImagen = (ui: Ui) =>
   el("dialog", { class: "visor-imagen", id: "visor-imagen" }, botonCerrar(ui), el("img", { alt: "" }));
+
+export const visorPdf = (ui: Ui) =>
+  el("dialog", { class: "visor-pdf", id: "visor-pdf", "aria-labelledby": "titulo-visor-pdf" },
+    el("div", { class: "barra" },
+      el("b", { id: "titulo-visor-pdf", "data-titulo-pdf": "" }), zoom(ui),
+      el("a", { class: "descargar", "data-descargar": "", href: "#", download: true }, icono("descargar"), el("span", { class: "texto" }, ui("descargar"))),
+      botonCerrar(ui)),
+    el("div", { class: "ampliable", tabindex: 0 }, el("img", { alt: "" })));

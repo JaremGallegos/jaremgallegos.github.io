@@ -22,7 +22,7 @@ export const experiencia: Hoja = {
   ".medios img": { width: "100%", height: "100%", objectFit: "cover", transition: "transform .25s" },
   ".medios button:hover img": { transform: "scale(1.12)" },
   ".visor-imagen": { margin: "auto", border: 0, background: "none", maxWidth: "92vw", maxHeight: "92dvh", overflow: "visible" },
-  ".visor-imagen::backdrop,.modal::backdrop": { background: "rgba(8,9,11,.76)" },
+  ".visor-imagen::backdrop,.modal::backdrop,.visor-pdf::backdrop": { background: "rgba(8,9,11,.76)" },
   ".visor-imagen img": { maxWidth: "92vw", maxHeight: "80dvh", width: 720, borderRadius: 6 },
   ".visor-imagen .cerrar": { margin: "0 0 .75rem auto", background: c.claro, color: c.fondo },
 };

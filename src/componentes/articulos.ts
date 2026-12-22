@@ -7,7 +7,7 @@ import { icono } from "../nucleo/iconos.ts";
 import { miniaturas, PORTADA_MINIATURA } from "../simulaciones/miniaturas.ts";
 import { rutaArticulo } from "../pdf/rutas.ts";
 import { accionesCita, enlaceDoi } from "./citas.ts";
-import { agrandar, descargas, selectorIdioma, zoom, type Ui } from "./comunes.ts";
+import { agrandar, selectorIdioma, verPdf, zoom, type Ui } from "./comunes.ts";
 import { interactivo } from "./interactivo.ts";
 import { evidencias, investigacion } from "./investigacion.ts";
 
@@ -27,7 +27,7 @@ const barra = (a: Articulo, ui: Ui) =>
   el("div", { class: "barra" },
     el("a", { class: "accion volver-lista en-movil", href: "#articulos" }, icono("izquierda"), ui("articulos")),
     a.investigacion && el("a", { class: "accion volver-articulo", href: `#articulos/${a.id}`, hidden: true }, icono("izquierda"), ui("volverSimulacion")),
-    modos(a, ui), zoom(ui), agrandar(ui), descargas("accion", el("span", { class: "texto" }, ui("descargarPdf")), (l) => rutaArticulo(a.id, l)));
+    modos(a, ui), zoom(ui), agrandar(ui), verPdf("accion", el("span", { class: "texto" }, ui("verPdf")), (l) => rutaArticulo(a.id, l), a.titulo));
 
 const lectura = (a: Articulo, autor: string, ui: Ui) =>
   el("article", { "data-articulo": a.id, hidden: true, "data-modo": a.simulacion ? "interactivo" : "lectura" },

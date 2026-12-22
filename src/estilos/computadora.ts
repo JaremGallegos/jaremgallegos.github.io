@@ -67,6 +67,8 @@ export const computadora = cuando(ESCRITORIO, {
   ".fila": { ...proyectos[".fila"], height: 62 },
 
   ".modal": { ...modal[".modal"], width: "min(80rem,calc(100vw - 3rem))", height: "min(50.25rem,calc(100dvh - 2.5rem))", borderRadius: 10, boxShadow: "0 2rem 5rem rgba(0,0,0,.55)" },
+  ".visor-pdf": { ...modal[".visor-pdf"], width: "min(58rem,calc(100vw - 3rem))", height: "calc(100dvh - 2.5rem)", borderRadius: 10, boxShadow: "0 2rem 5rem rgba(0,0,0,.55)" },
+  ".visor-pdf .barra": { ...modal[".visor-pdf .barra"], padding: "0 1rem 0 1.5rem" },
   ".marco": { ...modal[".marco"], display: "grid", gridTemplateColumns: "minmax(0,804fr) minmax(0,476fr)", gridTemplateRows: "auto minmax(0,1fr)", overflow: "hidden" },
   ".visor": { gridRow: "1 / 3", gridColumn: 1, minHeight: 0 },
   ".modal .cabecera": { ...modal[".cabecera"], gridColumn: 2, padding: "1.375rem 2rem 1.5rem 2.25rem", fontSize: 17 },

@@ -11,7 +11,7 @@ import { icono } from "../nucleo/iconos.ts";
 import { articulos } from "./articulos.ts";
 import { crearUi, type Ui } from "./comunes.ts";
 import { experiencia } from "./experiencia.ts";
-import { modal, visorImagen } from "./modal.ts";
+import { modal, visorImagen, visorPdf } from "./modal.ts";
 import { perfil } from "./perfil.ts";
 import { proyectos } from "./proyectos.ts";
 
@@ -58,7 +58,7 @@ const cuerpo = (c: Contenido, nombre: string, ui: Ui) =>
       el("a", { class: "franja", href: "#articulos" }, el("span", {}, ui("articulos")))),
     articulos(c.articulos, nombre, ui),
     el("nav", { class: "pestanas" }, SECCIONES.map((s) => el("a", { href: `#${s}`, "data-pestana": s }, icono(s), ui(s)))),
-    c.proyectos.map((p) => modal(p, ui)), visorImagen(ui),
+    c.proyectos.map((p) => modal(p, ui)), visorImagen(ui), visorPdf(ui),
     el("div", { id: "textos", hidden: true }, ["copiado", ...TEXTOS_DE_DIBUJO].map((k) => el("span", { "data-texto": k }, ui(k)))));
 
 export function pagina(c: Contenido, entorno: Entorno): string {

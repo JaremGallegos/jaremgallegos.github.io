@@ -8,7 +8,7 @@ const AVISO_COPIADO = 1600;
 const alternarFoto = (b: HTMLElement) => b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true"));
 
 function cambiarZoom(boton: HTMLElement): void {
-  const zona = boton.closest<HTMLElement>(".panel, article")!;
+  const zona = boton.closest<HTMLElement>(".panel, article, .visor-pdf")!;
   const salida = uno("output", zona)!;
   const pedido = parseInt(salida.textContent ?? "100") + ZOOM.paso * Number(boton.dataset["zoom"]);
   const valor = Math.max(ZOOM.minimo, Math.min(ZOOM.maximo, pedido));

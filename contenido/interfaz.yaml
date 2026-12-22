@@ -5,7 +5,8 @@ proyectos: { es: Proyectos, en: Projects }
 proyecto: { es: Proyecto, en: Project }
 articulos: { es: Artículos, en: Articles }
 portafolio: { es: Portafolio, en: Portfolio }
-descargarCv: { es: Descargar CV, en: Download CV }
+verCv: { es: Ver CV, en: View CV }
+verPdf: { es: Ver PDF, en: View PDF }
 correo: { es: Correo, en: Email }
 todos: { es: Todos, en: All }
 industriales: { es: Industriales, en: Industrial }
