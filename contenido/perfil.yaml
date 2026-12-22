@@ -19,13 +19,14 @@ github: https://github.com/JaremGallegos
 #           enlace: "https://www.credly.com/badges/..."
 #   imagen: la insignia oficial, guardada en archivos/fotos. Reemplaza al icono:
 #           imagen: fotos/ccna.png
+# Los enlaces a la portada de Credly son de ejemplo: cambia cada uno por el de tu credencial.
 certificaciones:
-  - { nombre: IEC 62443, icono: escudo, ejemplo: true }
-  - { nombre: CCIE, icono: medalla, ejemplo: true }
-  - { nombre: CISSP, icono: escudo, ejemplo: true }
-  - { nombre: GICSP, icono: escudo, ejemplo: true }
-  - { nombre: CKA, icono: cubo, ejemplo: true }
-  - { nombre: CDCP, icono: servidor, ejemplo: true }
-  - { nombre: RHCE, icono: terminal, ejemplo: true }
-  - { nombre: AWS, icono: nube, ejemplo: true }
-  - { nombre: ITIL, icono: codigo, ejemplo: true }
+  - { nombre: IEC 62443, icono: escudo, enlace: "https://www.credly.com/", ejemplo: true }
+  - { nombre: CCIE, icono: medalla, enlace: "https://www.credly.com/", ejemplo: true }
+  - { nombre: CISSP, icono: escudo, enlace: "https://www.credly.com/", ejemplo: true }
+  - { nombre: GICSP, icono: escudo, enlace: "https://www.credly.com/", ejemplo: true }
+  - { nombre: CKA, icono: cubo, enlace: "https://www.credly.com/", ejemplo: true }
+  - { nombre: CDCP, icono: servidor, enlace: "https://www.credly.com/", ejemplo: true }
+  - { nombre: RHCE, icono: terminal, enlace: "https://www.credly.com/", ejemplo: true }
+  - { nombre: AWS, icono: nube, enlace: "https://www.credly.com/", ejemplo: true }
+  - { nombre: ITIL, icono: codigo, enlace: "https://www.credly.com/", ejemplo: true }

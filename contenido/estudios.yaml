@@ -5,6 +5,7 @@
 # "cv" es lo que sale en el PDF: nombre oficial, institución completa y temas.
 - titulo: { es: Bach. Ingeniería de Sistemas, en: B.Sc. Systems Engineering }
   lugar: UPC
+  enlace: "https://www.credential.net/" # de ejemplo: cámbialo por el de tu título
   promedio: 19.71/20
   periodo: 2026 – 2028
   cv:
@@ -16,6 +17,7 @@
       - { es: "Arquitectura empresarial, ingeniería de requerimientos y gestión de interfaces.", en: "Enterprise architecture, requirements engineering and interface management." }
 - titulo: { es: 2.ª Esp. Ingeniería de Telecomunicaciones, en: "2nd Specialization, Telecommunications Engineering" }
   lugar: UNSA
+  enlace: "https://www.credential.net/" # de ejemplo: cámbialo por el de tu título
   periodo: { es: hasta 2028, en: until 2028 }
   cv:
     titulo: { es: "Segunda Especialidad, Ingeniería de Telecomunicaciones", en: "Second Specialization, Telecommunications Engineering" }
@@ -25,6 +27,7 @@
       - { es: "Radiocomunicaciones, ingeniería de RF y teleproceso para entornos operacionales.", en: "Radio communications, RF engineering and teleprocessing for operational environments." }
 - titulo: { es: Bach. Téc. Gestión de Mantenimiento de Maquinarias, en: Tech. Bach. Machinery Maintenance Management }
   lugar: Cibertec
+  enlace: "https://www.credential.net/" # de ejemplo: cámbialo por el de tu título
   promedio: 19.63/20
   # periodo: falta la fecha
   cv:
@@ -35,6 +38,7 @@
       - { es: "Sistemas informáticos de mantenimiento (CMMS), analítica y Big Data de activos.", en: "Computerized maintenance management systems (CMMS), asset analytics and Big Data." }
 - titulo: { es: Bach. Téc. Administración de Redes y Comunicaciones, en: Tech. Bach. Networks and Communications Administration }
   lugar: Cibertec
+  enlace: "https://www.credential.net/" # de ejemplo: cámbialo por el de tu título
   promedio: 19.72/20
   periodo: 2025 – 2027
   cv:
@@ -46,6 +50,7 @@
       - { es: "Redes programables (DevNet), ciberseguridad perimetral y servidores Linux/Windows.", en: "Programmable networks (DevNet), perimeter cybersecurity and Linux/Windows servers." }
 - titulo: { es: Téc. Computación e Informática, en: "Prof. Technician, Computing and Informatics" }
   lugar: Cibertec
+  enlace: "https://www.credential.net/" # de ejemplo: cámbialo por el de tu título
   promedio: 19.54/20
   periodo: 2023 – 2025
   cv:

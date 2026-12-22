@@ -8,8 +8,8 @@
   clase: operativa
   anio: 2026
   miniatura: cable
+  doi: 10.5281/zenodo.0000000 # de ejemplo: cámbialo por el tuyo
   simulacion: cable
-  # doi: 10.5281/zenodo.0000000
   ejemplo: true
   investigacion:
     entorno: { es: "[planta o laboratorio]", en: "[plant or lab]" }
@@ -34,6 +34,7 @@
   clase: tecnico
   anio: 2026
   miniatura: intruso
+  doi: 10.5281/zenodo.0000000 # de ejemplo: cámbialo por el tuyo
   ejemplo: true
 - id: air-gap
   pregunta: { es: "¿Tu red está aislada de verdad, o solo nadie lo ha comprobado?", en: "Is your network truly isolated, or has nobody checked?" }
@@ -41,6 +42,7 @@
   clase: tecnico
   anio: 2026
   miniatura: salto
+  doi: 10.5281/zenodo.0000000 # de ejemplo: cámbialo por el tuyo
   ejemplo: true
 - id: mantenimiento-riesgo
   pregunta: { es: ¿Cuánto te está costando la máquina que todavía no falla?, en: How much is the machine that has not failed yet costing you? }
@@ -48,6 +50,7 @@
   clase: tecnico
   anio: 2025
   miniatura: vibracion
+  doi: 10.5281/zenodo.0000000 # de ejemplo: cámbialo por el tuyo
   ejemplo: true
 - id: parches-continuos
   pregunta: { es: ¿Quién actualiza un equipo que nunca se puede apagar?, en: Who patches a device that can never be turned off? }
@@ -55,4 +58,5 @@
   clase: tecnico
   anio: 2025
   miniatura: engranaje
+  doi: 10.5281/zenodo.0000000 # de ejemplo: cámbialo por el tuyo
   ejemplo: true
