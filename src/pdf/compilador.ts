@@ -19,21 +19,25 @@ export class CompiladorTypst implements Compilador {
 
   constructor(raiz: string) {
     this.raiz = raiz;
-    this.typst = NodeCompiler.create({ workspace: raiz, fontArgs: [{ fontPaths: [join(raiz, "plantillas/fuentes")] }] });
+    this.typst = NodeCompiler.create({ workspace: raiz, fontArgs: [{ fontPaths: [join(raiz, "typst/fuentes")] }] });
   }
 
   /* Los datos viajan como JSON y no como código: nada de lo que escribas en un YAML se ejecuta. */
   pdf(plantilla: string, datos: object): Uint8Array {
     const resultado = this.typst.compile({
-      mainFilePath: join(this.raiz, "plantillas", plantilla),
+      mainFilePath: join(this.raiz, "typst/plantillas", plantilla),
       inputs: { datos: JSON.stringify(datos) },
     });
-    if (!resultado.result) throw new Error(`plantillas/${plantilla}: ${this.motivo(resultado.takeError())}`);
+    const lugar = `typst/plantillas/${plantilla}`;
+    if (!resultado.result) throw new Error(`${lugar}: ${this.mensajes(resultado.takeError()).join("\n") || "Typst no dio más detalles"}`);
+    /* Typst solo avisa si falta una fuente y pone otra en su lugar. Para un CV eso es un error. */
+    const sinFuente = this.mensajes(resultado.takeWarnings()).filter((m) => m.includes("unknown font"));
+    if (sinFuente.length) throw new Error(`${lugar}: ${sinFuente.join("\n")}. Pon el archivo en typst/fuentes o corrige el nombre.`);
     return this.typst.pdf(resultado.result);
   }
 
-  private motivo(error: Parameters<NodeCompiler["fetchDiagnostics"]>[0] | null): string {
+  private mensajes(error: Parameters<NodeCompiler["fetchDiagnostics"]>[0] | null): string[] {
     const avisos: Aviso[] = error ? this.typst.fetchDiagnostics(error) : [];
-    return avisos.map((a) => a.message).filter(Boolean).join("\n") || "Typst no dio más detalles";
+    return [...new Set(avisos.flatMap((a) => a.message ?? []))];
   }
 }

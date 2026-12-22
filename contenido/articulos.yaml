@@ -1,6 +1,7 @@
 # El texto de cada artículo está en contenido/articulos/<id>.es.md y <id>.en.md
 # clase: tecnico | operativa     miniatura: intruso | salto | vibracion | engranaje | cable
-# "simulacion: cable" activa la versión interactiva. "doi" es opcional; el PDF se genera solo.
+# "simulacion: cable" activa la versión interactiva. "doi" es opcional: con uno de
+# Zenodo (10.5281/zenodo.123), al pulsarlo se abre su página. El PDF se genera solo.
 - id: red-falla
   pregunta: { es: "Si tu red falla ahora, ¿quién se entera primero: tú o la ciudad?", en: "If your network fails now, who finds out first: you or the city?" }
   titulo: { es: "Redundancia sin interrupción: PRP y HSR en subestaciones IEC 61850", en: "Seamless redundancy: PRP and HSR in IEC 61850 substations" }

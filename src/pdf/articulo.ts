@@ -5,6 +5,7 @@ import { marked } from "marked";
 import type { Articulo, Investigacion } from "../datos/esquemas.ts";
 import type { Bi, Idioma } from "../nucleo/bi.ts";
 import { cita } from "../nucleo/cita.ts";
+import type { ConfigArticulo } from "./config.ts";
 
 export type Textos = (clave: string) => Bi;
 
@@ -20,7 +21,8 @@ const datosInvestigacion = (v: Investigacion, l: Idioma, textos: Textos) => ({
   })),
 });
 
-export const datosArticulo = (a: Articulo, autor: string, l: Idioma, textos: Textos) => ({
+export const datosArticulo = (a: Articulo, config: ConfigArticulo, autor: string, l: Idioma, textos: Textos) => ({
+  estilo: { pagina: config.pagina, letra: config.letra, color: config.color, justificar: config.justificar },
   idioma: l,
   titulo: a.titulo[l],
   autor,
@@ -30,7 +32,7 @@ export const datosArticulo = (a: Articulo, autor: string, l: Idioma, textos: Tex
   borrador: a.ejemplo === true,
   cuerpo: marked.lexer(a.markdown[l]),
   /* Sin datos reales la investigación son corchetes. En pantalla guían; impresos dan vergüenza. */
-  investigacion: a.investigacion && !a.ejemplo ? datosInvestigacion(a.investigacion, l, textos) : null,
-  cita: cita(a, autor, l),
+  investigacion: config.mostrarInvestigacion && a.investigacion && !a.ejemplo ? datosInvestigacion(a.investigacion, l, textos) : null,
+  cita: config.mostrarCita ? cita(a, autor, l) : "",
   textos: { operativa: textos("operativa")[l], citar: textos("comoCitar")[l], borrador: textos("borrador")[l] },
 });

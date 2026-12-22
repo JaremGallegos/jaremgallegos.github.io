@@ -15,13 +15,10 @@ import { LectorDeDisco } from "./datos/lector.ts";
 import { CompiladorTypst } from "./pdf/compilador.ts";
 import { generarPdfs } from "./pdf/indice.ts";
 import { css } from "./estilos/sitio.ts";
-import { color } from "./estilos/tema.ts";
 
 const RAIZ = join(import.meta.dirname, "..");
 const SITIO = join(RAIZ, "sitio");
 type Archivos = Record<string, string | Uint8Array>;
-
-const icono = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="${color.fondo}"/><circle cx="16" cy="16" r="7" fill="${color.naranja}"/></svg>`;
 
 async function empaquetar(archivo: string, formato: Format): Promise<string> {
   const { outputFiles } = await build({
@@ -39,12 +36,13 @@ function escribir(archivos: Archivos): void {
 }
 
 async function generar(): Promise<readonly string[]> {
-  const contenido = cargarContenido(new LectorDeDisco(RAIZ));
+  const lector = new LectorDeDisco(RAIZ);
+  const contenido = cargarContenido(lector);
   const [inicio, guion] = await Promise.all([empaquetar("inicio.ts", "iife"), empaquetar("principal.ts", "esm")]);
   const version = createHash("sha256").update(guion + css).digest("hex").slice(0, 8);
   const html = pagina(contenido, { inicio, version, url: process.env["SITIO_URL"] ?? "" });
-  const pdfs = generarPdfs(contenido, new CompiladorTypst(RAIZ), { hoy: new Date() });
-  escribir({ ...pdfs, "index.html": html, "sitio.js": guion, "estilos.css": css, "icono.svg": icono });
+  const pdfs = generarPdfs(contenido, lector, new CompiladorTypst(RAIZ), { hoy: new Date() });
+  escribir({ ...pdfs, "index.html": html, "sitio.js": guion, "estilos.css": css });
   return contenido.ejemplos;
 }
 

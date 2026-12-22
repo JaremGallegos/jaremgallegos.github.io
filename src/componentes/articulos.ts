@@ -36,13 +36,17 @@ const lectura = (a: Articulo, autor: string, ui: Ui) =>
 const miniatura = (a: Articulo) =>
   el("svg", { class: "miniatura", viewBox: "0 0 104 78", "data-miniatura": a.miniatura, "aria-hidden": "true" }, bruto(miniaturas[a.miniatura](PORTADA_MINIATURA)));
 
+/* La ficha va fuera del enlace: el DOI es otro enlace y uno dentro de otro no es válido. */
+const ficha = (a: Articulo, ui: Ui) =>
+  el("p", { class: "ficha-articulo suave" }, el("span", {}, ui(a.clase), `, ${a.anio}`),
+    enlaceDoi(a) || el("span", {}, ui(a.simulacion ? "formatoInteractivo" : "formatoPdf")));
+
 const pregunta = (a: Articulo, autor: string, ui: Ui) =>
   el("div", { class: "pregunta", "data-pregunta": a.id },
     el("a", { href: `#articulos/${a.id}` },
-      el("span", {}, el("b", {}, t(a.pregunta)), el("span", { class: "titulo-formal" }, t(a.titulo)),
-        el("span", { class: "dato suave" }, el("span", {}, ui(a.clase), `, ${a.anio}`), el("span", {}, a.doi ? `DOI ${a.doi}` : ui(a.simulacion ? "formatoInteractivo" : "formatoPdf")))),
-      miniatura(a)),
-    el("div", { class: "solo-activa" }, enlaceDoi(a), accionesCita(a, autor, ui)));
+      el("span", {}, el("b", {}, t(a.pregunta)), el("span", { class: "titulo-formal" }, t(a.titulo))), miniatura(a)),
+    ficha(a, ui),
+    el("div", { class: "solo-activa" }, accionesCita(a, autor, ui)));
 
 const cabecera = (ui: Ui) =>
   el("header", {},

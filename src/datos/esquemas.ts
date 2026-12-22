@@ -15,10 +15,11 @@ import { simulaciones } from "../simulaciones/indice.ts";
 import { miniaturas } from "../simulaciones/miniaturas.ts";
 
 /* Un texto simple vale para los dos idiomas: sirve para nombres propios y fechas. */
-const bi = z.union([
+export const textoBi = z.union([
   z.string().min(1).transform((t) => ({ es: t, en: t })),
   z.strictObject({ es: z.string().min(1), en: z.string().min(1) }),
 ]);
+const bi = textoBi;
 const ejemplo = z.literal(true).optional();
 const ruta = z.string().regex(/^(fotos|pdf|videos)\/[\w.\-/]+$/, "debe empezar por fotos/, pdf/ o videos/");
 const enlace = z.url({ protocol: /^https$/ });
@@ -33,15 +34,14 @@ export const esquemaPerfil = z.strictObject({
   correo: z.email(),
   linkedin: enlace,
   github: enlace,
-  /* Dos o tres frases para el CV. Opcional. */
-  resumen: bi.optional(),
   certificaciones: z.array(
     z.strictObject({
       nombre: z.string(),
       icono: z.enum(claves(iconos)),
-      destacada: z.boolean().default(false),
-      /* Imagen oficial y página donde cualquiera la comprueba. Una insignia sin enlace no prueba nada. */
-      insignia: z.strictObject({ imagen: ruta, enlace }).optional(),
+      /* Página donde cualquiera la comprueba, por ejemplo en Credly. */
+      enlace: enlace.optional(),
+      /* Insignia oficial. Reemplaza al icono. */
+      imagen: ruta.optional(),
       ejemplo,
     }),
   ),
@@ -53,6 +53,8 @@ export const esquemaEstudios = z.array(
     lugar: z.string(),
     promedio: z.string().optional(),
     periodo: bi.optional(),
+    /* Tu título: una página que lo verifique o un archivo tuyo. */
+    enlace: z.union([enlace, ruta]).optional(),
     /* En pantalla hay poco sitio; en el CV va el nombre oficial completo. */
     cv: z.strictObject({ titulo: bi, institucion: z.string(), periodo: bi.optional(), puntos: z.array(bi).default([]) }).optional(),
     ejemplo,

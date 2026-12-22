@@ -2,7 +2,7 @@
  * Columna del perfil.
  */
 import type { Estudio, Perfil } from "../datos/esquemas.ts";
-import { clases, el, t } from "../nucleo/elementos.ts";
+import { el, t, type Hijo } from "../nucleo/elementos.ts";
 import { icono } from "../nucleo/iconos.ts";
 import { marca } from "../nucleo/marcas.ts";
 import { rutaCv } from "../pdf/rutas.ts";
@@ -17,16 +17,19 @@ type Certificacion = Perfil["certificaciones"][number];
 const red = (nombre: string, href: string) =>
   el("a", { class: "red", href, ...externo }, marca(nombre), el("span", { class: "oculto" }, nombre));
 
-/* Con imagen oficial se ve la insignia y enlaza a su verificación. Sin ella, el nombre con un icono nuestro. */
+/* Con dirección es un enlace; sin ella, texto. Un botón que no lleva a ningún sitio molesta más que su ausencia. */
+const verificable = (enlace: string | undefined, clase: string, titulo: string, ...hijos: Hijo[]) =>
+  enlace ? el("a", { class: clase, href: enlace, title: titulo, ...externo }, hijos) : el("span", { class: clase }, hijos);
+
 const insignias = (lista: readonly Certificacion[]) => {
-  const conImagen = lista.flatMap((c) => (c.insignia ? [{ nombre: c.nombre, ...c.insignia }] : []));
+  const conImagen = lista.filter((c) => c.imagen);
   return conImagen.length > 0 && el("ul", { class: "insignias" },
-    conImagen.map((c) => el("li", {}, el("a", { href: c.enlace, title: c.nombre, ...externo }, el("img", { src: c.imagen, alt: c.nombre, loading: "lazy" })))));
+    conImagen.map((c) => el("li", {}, verificable(c.enlace, "insignia", c.nombre, el("img", { src: c.imagen, alt: c.nombre, loading: "lazy" })))));
 };
 const certificaciones = (lista: readonly Certificacion[]) => {
-  const sinImagen = lista.filter((c) => !c.insignia);
+  const sinImagen = lista.filter((c) => !c.imagen);
   return sinImagen.length > 0 && el("ul", { class: "certificaciones" },
-    sinImagen.map((c, i) => el("li", { class: clases(c.destacada && "destacada", i < 2 && "con-color") }, icono(c.icono), c.nombre)));
+    sinImagen.map((c) => el("li", {}, verificable(c.enlace, "certificacion", c.nombre, icono(c.icono), c.nombre))));
 };
 
 export function perfil(p: Perfil, estudios: readonly Estudio[], ui: Ui) {
@@ -44,7 +47,7 @@ export function perfil(p: Perfil, estudios: readonly Estudio[], ui: Ui) {
         el("li", {},
           el("span", { class: "punto", style: `--tam:${(PUNTOS[i] ?? PUNTO_MINIMO) / 16}rem` }),
           el("div", {},
-            el("div", { class: "titulo" }, t(e.titulo)),
+            verificable(e.enlace, "titulo", e.cv?.titulo.es ?? e.titulo.es, t(e.titulo)),
             el("div", { class: "dato suave" }, el("span", {}, [e.lugar, e.promedio].filter(Boolean).join(", ")), e.periodo && el("span", {}, t(e.periodo))))))),
     el("div", { class: "acciones" },
       descargas("boton", ui("descargarCv"), (l) => rutaCv(p, l)),

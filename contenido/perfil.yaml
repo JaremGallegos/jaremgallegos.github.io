@@ -13,15 +13,14 @@ mensajeFoto:
 correo: jaremgallegosp@gmail.com
 linkedin: https://www.linkedin.com/in/jaremgallegos/
 github: https://github.com/JaremGallegos
-# Dos o tres frases para el inicio del CV en PDF:
-# resumen: { es: "...", en: "..." }
-
-# Para mostrar la insignia oficial, guarda su imagen en archivos/fotos y agrega:
-#   insignia: { imagen: fotos/ccna.png, enlace: "https://www.credly.com/badges/..." }
-# Iconos disponibles: escudo, medalla, cubo, servidor, terminal, nube, codigo
-# Deja solo las que tengas y quita "ejemplo: true" de cada una.
+# Certificaciones. Quita "ejemplo: true" de las que tengas y borra las demás.
+#   icono:  escudo, medalla, cubo, servidor, terminal, nube, codigo
+#   enlace: tu credencial. Al pulsarla se abre esa página:
+#           enlace: "https://www.credly.com/badges/..."
+#   imagen: la insignia oficial, guardada en archivos/fotos. Reemplaza al icono:
+#           imagen: fotos/ccna.png
 certificaciones:
-  - { nombre: IEC 62443, icono: escudo, destacada: true, ejemplo: true }
+  - { nombre: IEC 62443, icono: escudo, ejemplo: true }
   - { nombre: CCIE, icono: medalla, ejemplo: true }
   - { nombre: CISSP, icono: escudo, ejemplo: true }
   - { nombre: GICSP, icono: escudo, ejemplo: true }

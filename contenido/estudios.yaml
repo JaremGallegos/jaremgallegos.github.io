@@ -1,4 +1,7 @@
 # El primero de la lista lleva el punto grande naranja.
+# "enlace" abre tu título al pulsarlo. Puede ser una página o un archivo tuyo:
+#   enlace: "https://www.credential.net/..."
+#   enlace: pdf/titulo-cibertec.pdf
 # "cv" es lo que sale en el PDF: nombre oficial, institución completa y temas.
 - titulo: { es: Bach. Ingeniería de Sistemas, en: B.Sc. Systems Engineering }
   lugar: UPC

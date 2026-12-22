@@ -1,0 +1,23 @@
+# Todo lo que se puede cambiar del PDF de los artículos sin tocar la plantilla.
+# El texto sale de contenido/articulos y los datos de contenido/articulos.yaml.
+
+plantilla: articulo.typ # cualquier archivo de typst/plantillas
+
+pagina:
+  papel: a4 # a4 | us-letter
+  margenLateral: 2.6 # centímetros
+  margenVertical: 2.5
+
+letra:
+  titulos: Archivo # fuentes de typst/fuentes
+  texto: Source Serif 4
+  tamano: 10.5
+  tamanoTitulo: 22
+
+color:
+  suave: "#5b606a"
+  fondo: "#f1f2f4"
+
+justificar: true
+mostrarCita: true
+mostrarInvestigacion: true

@@ -44,27 +44,35 @@ Al reemplazar un dato, borra su `ejemplo: true`. `npm run generar` lista los que
 
 Los PDF los crea [Typst](https://typst.app/docs/) al generar el sitio. No hay que instalar nada más.
 
-| Plantilla | Qué hace |
+```text
+typst/
+├─ cv.yaml          ← datos y aspecto del CV
+├─ articulo.yaml    ← aspecto de los artículos
+├─ plantillas/      ← los diseños
+└─ fuentes/         ← las letras
+```
+
+| Quieres… | Edita |
 |---|---|
-| `plantillas/cv.typ` | CV en formato ATS: una columna, títulos estándar y texto que se puede leer y copiar |
-| `plantillas/articulo.typ` | Artículo citable, con autor, año, DOI y número de página |
-| `plantillas/markdown.typ` | Convierte el Markdown de los artículos |
+| Cambiar letra, márgenes o colores | `typst/cv.yaml` o `typst/articulo.yaml` |
+| Reordenar, renombrar o quitar secciones del CV | `secciones` en `typst/cv.yaml` |
+| Agregar resumen, habilidades o idiomas | `typst/cv.yaml` |
+| Cambiar trabajos, proyectos o estudios | `contenido/`: el CV los toma de ahí |
+| Usar otro diseño | Crea un `.typ` en `typst/plantillas` y ponlo en `plantilla:` |
 
 El CV publicado **no incluye nada marcado con `ejemplo: true`**. Para ver la plantilla llena,
 usa `npm run muestra`: deja los PDF en `muestras/`, que no se publica.
 
-## Insignias oficiales
+## Enlaces a tus credenciales
 
-1. En Credly, abre tu insignia, descarga la imagen y guárdala en `archivos/fotos/`.
-2. En `contenido/perfil.yaml`, agrégala a su certificación:
+| Qué | Campo | Dónde |
+|---|---|---|
+| Certificación en Credly | `enlace` | `contenido/perfil.yaml` |
+| Insignia oficial | `imagen` | `contenido/perfil.yaml` |
+| Título universitario o técnico | `enlace` | `contenido/estudios.yaml` |
+| Artículo en Zenodo | `doi` | `contenido/articulos.yaml` |
 
-```yaml
-- nombre: CCNA
-  icono: medalla
-  insignia: { imagen: fotos/ccna.png, enlace: "https://www.credly.com/badges/..." }
-```
-
-La insignia reemplaza al icono y enlaza a su verificación.
+Sin enlace se ve el texto, pero no se puede pulsar.
 
 ## Logotipos de herramientas
 

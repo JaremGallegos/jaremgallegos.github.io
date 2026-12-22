@@ -13,7 +13,8 @@ import { generarPdfs } from "./pdf/indice.ts";
 const RAIZ = join(import.meta.dirname, "..");
 const DESTINO = join(RAIZ, "muestras");
 
-const pdfs = generarPdfs(cargarContenido(new LectorDeDisco(RAIZ)), new CompiladorTypst(RAIZ), { hoy: new Date(), conEjemplos: true });
+const lector = new LectorDeDisco(RAIZ);
+const pdfs = generarPdfs(cargarContenido(lector), lector, new CompiladorTypst(RAIZ), { hoy: new Date(), conEjemplos: true });
 mkdirSync(DESTINO, { recursive: true });
 for (const [ruta, datos] of Object.entries(pdfs)) writeFileSync(join(DESTINO, `EJEMPLO-${basename(ruta)}`), datos);
 console.log(`${Object.keys(pdfs).length} PDF de muestra en muestras/`);

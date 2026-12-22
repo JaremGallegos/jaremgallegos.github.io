@@ -1,0 +1,38 @@
+# Todo lo que se puede cambiar del CV en PDF sin tocar la plantilla.
+# Tus estudios, trabajos y proyectos salen solos de la carpeta contenido/.
+
+plantilla: cv-ats.typ # cualquier archivo de typst/plantillas
+
+pagina:
+  papel: a4 # a4 | us-letter
+  margenLateral: 2 # centímetros
+  margenVertical: 1.8
+
+letra:
+  familia: Archivo # una fuente de typst/fuentes
+  tamano: 10 # puntos; menos de 9.5 cuesta leerlo
+  tamanoNombre: 21
+
+color:
+  texto: "#000000"
+  linea: "#888888"
+
+# Dos o tres frases sobre ti. Quita el # para usarlas.
+# resumen: { es: "...", en: "..." }
+
+# Se suman a las herramientas de tus proyectos.
+habilidades: []
+
+# Por ejemplo: - { es: "Inglés: intermedio (B1)", en: "English: intermediate (B1)" }
+idiomas: []
+
+# El orden de esta lista es el orden del CV. Borra una línea para quitar esa sección.
+# Una sección sin datos no aparece.
+secciones:
+  - { clave: resumen, titulo: { es: Resumen profesional, en: Professional summary } }
+  - { clave: experiencia, titulo: { es: Experiencia profesional, en: Work experience } }
+  - { clave: proyectos, titulo: { es: Proyectos, en: Projects } }
+  - { clave: estudios, titulo: { es: Educación, en: Education } }
+  - { clave: certificaciones, titulo: { es: Certificaciones, en: Certifications } }
+  - { clave: habilidades, titulo: { es: Habilidades técnicas, en: Technical skills } }
+  - { clave: idiomas, titulo: { es: Idiomas, en: Languages } }
