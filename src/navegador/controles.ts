@@ -1,4 +1,4 @@
-/* Botones pequeños que no dependen de ninguna sección: foto, zoom, agrandar, copiar e imprimir. */
+/* Botones pequeños que no dependen de ninguna sección: foto, zoom, agrandar y copiar. */
 import { alPulsar, texto, uno, varios } from "./util.ts";
 
 const ZOOM = { minimo: 75, maximo: 250, paso: 25 };
@@ -40,17 +40,9 @@ async function copiar(boton: HTMLElement): Promise<void> {
   }, AVISO_COPIADO);
 }
 
-/* Los estilos de impresión miran data-imprimir para saber si sale el CV o el artículo. */
-function imprimir(boton: HTMLElement): void {
-  document.body.dataset["imprimir"] = boton.dataset["imprimir"]!;
-  print();
-}
-
 export function iniciarControles(): void {
   alPulsar("[data-foto]", alternarFoto);
   alPulsar("[data-zoom]", cambiarZoom);
   alPulsar("[data-agrandar]", agrandar);
   alPulsar("[data-copiar]", (b) => void copiar(b));
-  alPulsar("[data-imprimir]", imprimir);
-  addEventListener("afterprint", () => delete document.body.dataset["imprimir"]);
 }

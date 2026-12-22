@@ -10,7 +10,6 @@ import { celular } from "./celular.ts";
 import { computadora } from "./computadora.ts";
 import { experiencia } from "./experiencia.ts";
 import { escribir } from "./hoja.ts";
-import { impresion } from "./impresion.ts";
 import { modal } from "./modal.ts";
 import { perfil } from "./perfil.ts";
 import { proyectos } from "./proyectos.ts";
@@ -24,9 +23,9 @@ const fuentes = [
   fuente("JetBrains Mono", "jetbrains-mono"),
 ].join("\n");
 
-const movimientos = `@page{margin:16mm}@keyframes abrir{from{opacity:0;transform:scale(.95)}}@keyframes aparecer{from{opacity:0}}@keyframes subir{from{opacity:0;transform:translateY(1.5rem)}}
+const movimientos = `@keyframes abrir{from{opacity:0;transform:scale(.95)}}@keyframes aparecer{from{opacity:0}}@keyframes subir{from{opacity:0;transform:translateY(1.5rem)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after,::backdrop{animation:none!important;transition:none!important}}`;
 
 const secciones = [base, perfil, experiencia, proyectos, modal, articulos].map(escribir);
 
-export const css = [fuentes, ...secciones, computadora, celular, impresion, movimientos].join("\n");
+export const css = [fuentes, ...secciones, computadora, celular, movimientos].join("\n");

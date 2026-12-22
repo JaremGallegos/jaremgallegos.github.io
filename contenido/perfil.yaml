@@ -13,9 +13,11 @@ mensajeFoto:
 correo: jaremgallegosp@gmail.com
 linkedin: https://www.linkedin.com/in/jaremgallegos/
 github: https://github.com/JaremGallegos
-# Si pones un PDF en archivos/pdf, el botón lo descarga. Sin PDF, arma el CV con estos datos.
-# cv: { es: pdf/cv-es.pdf, en: pdf/cv-en.pdf }
+# Dos o tres frases para el inicio del CV en PDF:
+# resumen: { es: "...", en: "..." }
 
+# Para mostrar la insignia oficial, guarda su imagen en archivos/fotos y agrega:
+#   insignia: { imagen: fotos/ccna.png, enlace: "https://www.credly.com/badges/..." }
 # Iconos disponibles: escudo, medalla, cubo, servidor, terminal, nube, codigo
 # Deja solo las que tengas y quita "ejemplo: true" de cada una.
 certificaciones:

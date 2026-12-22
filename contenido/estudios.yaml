@@ -1,20 +1,55 @@
 # El primero de la lista lleva el punto grande naranja.
+# "cv" es lo que sale en el PDF: nombre oficial, institución completa y temas.
 - titulo: { es: Bach. Ingeniería de Sistemas, en: B.Sc. Systems Engineering }
   lugar: UPC
   promedio: 19.71/20
   periodo: 2026 – 2028
+  cv:
+    titulo: { es: "Bachiller Profesional, Ingeniería de Sistemas", en: "Bachelor's Degree, Systems Engineering" }
+    institucion: Universidad Peruana de Ciencias Aplicadas
+    periodo: { es: mar. 2026 – dic. 2028, en: Mar 2026 – Dec 2028 }
+    puntos:
+      - { es: "Ingeniería de sistemas basada en modelos (MBSE), SysML y ciclo de vida en modelo V.", en: "Model-based systems engineering (MBSE), SysML and V-model life cycle." }
+      - { es: "Arquitectura empresarial, ingeniería de requerimientos y gestión de interfaces.", en: "Enterprise architecture, requirements engineering and interface management." }
 - titulo: { es: 2.ª Esp. Ingeniería de Telecomunicaciones, en: "2nd Specialization, Telecommunications Engineering" }
   lugar: UNSA
   periodo: { es: hasta 2028, en: until 2028 }
+  cv:
+    titulo: { es: "Segunda Especialidad, Ingeniería de Telecomunicaciones", en: "Second Specialization, Telecommunications Engineering" }
+    institucion: Universidad Nacional de San Agustín de Arequipa
+    puntos:
+      - { es: "Comunicaciones ópticas, redes de banda ancha y planificación de redes.", en: "Optical communications, broadband networks and network planning." }
+      - { es: "Radiocomunicaciones, ingeniería de RF y teleproceso para entornos operacionales.", en: "Radio communications, RF engineering and teleprocessing for operational environments." }
 - titulo: { es: Bach. Téc. Gestión de Mantenimiento de Maquinarias, en: Tech. Bach. Machinery Maintenance Management }
   lugar: Cibertec
   promedio: 19.63/20
   # periodo: falta la fecha
+  cv:
+    titulo: { es: "Bachiller Técnico, Gestión de Mantenimiento de Maquinarias", en: "Technical Bachelor's Degree, Machinery Maintenance Management" }
+    institucion: CIBERTEC
+    puntos:
+      - { es: "Ingeniería de confiabilidad, inspección basada en riesgo y gestión de activos industriales.", en: "Reliability engineering, risk-based inspection and industrial asset management." }
+      - { es: "Sistemas informáticos de mantenimiento (CMMS), analítica y Big Data de activos.", en: "Computerized maintenance management systems (CMMS), asset analytics and Big Data." }
 - titulo: { es: Bach. Téc. Administración de Redes y Comunicaciones, en: Tech. Bach. Networks and Communications Administration }
   lugar: Cibertec
   promedio: 19.72/20
   periodo: 2025 – 2027
+  cv:
+    titulo: { es: "Bachiller Técnico, Administración de Redes y Comunicaciones", en: "Technical Bachelor's Degree, Networks and Communications Administration" }
+    institucion: CIBERTEC
+    periodo: { es: sept. 2025 – jul. 2027, en: Sep 2025 – Jul 2027 }
+    puntos:
+      - { es: "Arquitectura de redes, cableado estructurado, IoT y videovigilancia IP.", en: "Network architecture, structured cabling, IoT and IP video surveillance." }
+      - { es: "Redes programables (DevNet), ciberseguridad perimetral y servidores Linux/Windows.", en: "Programmable networks (DevNet), perimeter cybersecurity and Linux/Windows servers." }
 - titulo: { es: Téc. Computación e Informática, en: "Prof. Technician, Computing and Informatics" }
   lugar: Cibertec
   promedio: 19.54/20
   periodo: 2023 – 2025
+  cv:
+    titulo: { es: "Técnico Profesional, Computación e Informática", en: "Professional Technician, Computer Science and Informatics" }
+    institucion: CIBERTEC
+    periodo: { es: mar. 2023 – jul. 2025, en: Mar 2023 – Jul 2025 }
+    puntos:
+      - { es: "Mérito académico: 10 % superior de la carrera.", en: "Academic merit: top 10% of the program." }
+      - { es: "Modelado de datos SQL/NoSQL, análisis de información y reportes para decisiones.", en: "SQL/NoSQL data modeling, information analysis and decision reporting." }
+      - { es: "Automatización de procesos (BPMN), integración por servicios web y gestión ITIL.", en: "Process automation (BPMN), web service integration and ITIL management." }

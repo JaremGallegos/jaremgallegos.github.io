@@ -40,6 +40,37 @@ Lo que lleva `ejemplo: true` no es información real. Mientras quede alguno, la 
 los buscadores que no la muestren; no aparece ningún aviso visible.
 Al reemplazar un dato, borra su `ejemplo: true`. `npm run generar` lista los que faltan.
 
+## CV y artículos en PDF
+
+Los PDF los crea [Typst](https://typst.app/docs/) al generar el sitio. No hay que instalar nada más.
+
+| Plantilla | Qué hace |
+|---|---|
+| `plantillas/cv.typ` | CV en formato ATS: una columna, títulos estándar y texto que se puede leer y copiar |
+| `plantillas/articulo.typ` | Artículo citable, con autor, año, DOI y número de página |
+| `plantillas/markdown.typ` | Convierte el Markdown de los artículos |
+
+El CV publicado **no incluye nada marcado con `ejemplo: true`**. Para ver la plantilla llena,
+usa `npm run muestra`: deja los PDF en `muestras/`, que no se publica.
+
+## Insignias oficiales
+
+1. En Credly, abre tu insignia, descarga la imagen y guárdala en `archivos/fotos/`.
+2. En `contenido/perfil.yaml`, agrégala a su certificación:
+
+```yaml
+- nombre: CCNA
+  icono: medalla
+  insignia: { imagen: fotos/ccna.png, enlace: "https://www.credly.com/badges/..." }
+```
+
+La insignia reemplaza al icono y enlaza a su verificación.
+
+## Logotipos de herramientas
+
+Escribe el nombre oficial en `herramientas` (`Python`, `Go`, `Docker`…) y su logotipo aparece solo.
+Lo que no tenga logotipo, como una norma, se muestra en texto.
+
 ## Publicar
 
 1. En GitHub: **Settings → Pages → Source → GitHub Actions** (ya está activado en este repositorio).
@@ -52,10 +83,11 @@ Si un YAML tiene un error, no se publica nada y la pestaña **Actions** dice qu�
 | Carpeta | Qué hace |
 |---|---|
 | `datos/` | Lee `contenido/` y comprueba que esté completo |
-| `nucleo/` | Crea los elementos de la página y los iconos |
+| `nucleo/` | Crea los elementos de la página, los iconos y los logotipos |
 | `componentes/` | Dibuja cada parte: perfil, experiencia, proyectos, modal y artículos |
 | `simulaciones/` | Animaciones y diagramas; no conocen la página |
-| `estilos/` | Un archivo por sección, más computadora, celular e impresión |
+| `estilos/` | Un archivo por sección, más computadora y celular |
+| `pdf/` | Prepara los datos de cada PDF y llama a Typst |
 | `navegador/` | Lo que ocurre al pulsar; un archivo por tarea |
 
 ## Reglas del código

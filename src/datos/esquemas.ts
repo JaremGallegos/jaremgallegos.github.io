@@ -33,19 +33,30 @@ export const esquemaPerfil = z.strictObject({
   correo: z.email(),
   linkedin: enlace,
   github: enlace,
-  cv: z.strictObject({ es: ruta, en: ruta }).optional(),
+  /* Dos o tres frases para el CV. Opcional. */
+  resumen: bi.optional(),
   certificaciones: z.array(
     z.strictObject({
       nombre: z.string(),
       icono: z.enum(claves(iconos)),
       destacada: z.boolean().default(false),
+      /* Imagen oficial y página donde cualquiera la comprueba. Una insignia sin enlace no prueba nada. */
+      insignia: z.strictObject({ imagen: ruta, enlace }).optional(),
       ejemplo,
     }),
   ),
 });
 
 export const esquemaEstudios = z.array(
-  z.strictObject({ titulo: bi, lugar: z.string(), promedio: z.string().optional(), periodo: bi.optional(), ejemplo }),
+  z.strictObject({
+    titulo: bi,
+    lugar: z.string(),
+    promedio: z.string().optional(),
+    periodo: bi.optional(),
+    /* En pantalla hay poco sitio; en el CV va el nombre oficial completo. */
+    cv: z.strictObject({ titulo: bi, institucion: z.string(), periodo: bi.optional(), puntos: z.array(bi).default([]) }).optional(),
+    ejemplo,
+  }),
 );
 
 const medio = z.strictObject({ imagen: ruta.optional(), pdf: ruta.optional(), texto: bi });
@@ -123,11 +134,9 @@ export const esquemaArticulos = z
       titulo: bi,
       clase: z.enum(["tecnico", "operativa"]),
       anio: z.number().int(),
-      minutos: z.number().int().positive(),
       miniatura: z.enum(claves(miniaturas)),
       simulacion: z.literal("cable").optional(),
       doi: z.string().regex(/^10\.\d{4,}\/\S+$/, "un DOI empieza por 10.").optional(),
-      pdf: ruta.optional(),
       ejemplo,
       investigacion: esquemaInvestigacion.optional(),
     }),
@@ -142,5 +151,5 @@ export type Estudio = z.infer<typeof esquemaEstudios>[number];
 export type Experiencia = z.infer<typeof esquemaExperiencia>;
 export type Proyecto = z.infer<typeof esquemaProyectos>[number];
 export type Documento = Proyecto["documentos"][number];
-export type Articulo = z.infer<typeof esquemaArticulos>[number] & { cuerpo: { es: string; en: string } };
+export type Articulo = z.infer<typeof esquemaArticulos>[number] & { cuerpo: { es: string; en: string }; markdown: { es: string; en: string } };
 export type Investigacion = z.infer<typeof esquemaInvestigacion>;

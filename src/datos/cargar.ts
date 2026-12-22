@@ -31,8 +31,8 @@ function leerYaml<T extends z.ZodType>(lector: Lector, archivo: string, esquema:
 }
 
 const rutaMarkdown = (id: string, idioma: Idioma) => `contenido/articulos/${id}.${idioma}.md`;
-const leerMarkdown = (lector: Lector, id: string, idioma: Idioma) =>
-  marked.parse(lector.texto(rutaMarkdown(id, idioma)) ?? "", { async: false });
+const leerMarkdown = (lector: Lector, id: string, idioma: Idioma) => lector.texto(rutaMarkdown(id, idioma)) ?? "";
+const aHtml = (markdown: string) => marked.parse(markdown, { async: false });
 
 export function cargarContenido(lector: Lector) {
   const perfil = leerYaml(lector, "perfil.yaml", e.esquemaPerfil);
@@ -51,10 +51,10 @@ export function cargarContenido(lector: Lector) {
   ];
   if (errores.length) throw new Error(`Revisa el contenido:\n${enLista(errores)}`);
 
-  const articulos: e.Articulo[] = fichas.map((a) => ({
-    ...a,
-    cuerpo: { es: leerMarkdown(lector, a.id, "es"), en: leerMarkdown(lector, a.id, "en") },
-  }));
+  const articulos: e.Articulo[] = fichas.map((a) => {
+    const markdown = { es: leerMarkdown(lector, a.id, "es"), en: leerMarkdown(lector, a.id, "en") };
+    return { ...a, markdown, cuerpo: { es: aHtml(markdown.es), en: aHtml(markdown.en) } };
+  });
   return { perfil, estudios, experiencia, proyectos, articulos, interfaz, ejemplos: datosDeEjemplo(datos) };
 }
 export type Contenido = ReturnType<typeof cargarContenido>;

@@ -5,8 +5,9 @@ import type { Articulo } from "../datos/esquemas.ts";
 import { bruto, el, t } from "../nucleo/elementos.ts";
 import { icono } from "../nucleo/iconos.ts";
 import { miniaturas, PORTADA_MINIATURA } from "../simulaciones/miniaturas.ts";
+import { rutaArticulo } from "../pdf/rutas.ts";
 import { accionesCita, enlaceDoi } from "./citas.ts";
-import { agrandar, conIcono, selectorIdioma, zoom, type Ui } from "./comunes.ts";
+import { agrandar, descargas, selectorIdioma, zoom, type Ui } from "./comunes.ts";
 import { interactivo } from "./interactivo.ts";
 import { evidencias, investigacion } from "./investigacion.ts";
 
@@ -22,16 +23,11 @@ const modos = (a: Articulo, ui: Ui) =>
     ? el("div", { class: "modos" }, MODOS.map((m) => el("button", { type: "button", "data-ver-modo": m, "aria-pressed": String(m === "interactivo") }, ui(m))))
     : el("span", { class: "modos-vacio" });
 
-const descarga = (a: Articulo, ui: Ui) =>
-  a.pdf
-    ? conIcono("a", { class: "accion", href: a.pdf, download: true }, "descargar", ui("descargarPdf"))
-    : conIcono("button", { class: "accion", "data-imprimir": "articulo" }, "descargar", ui("descargarPdf"));
-
 const barra = (a: Articulo, ui: Ui) =>
   el("div", { class: "barra" },
     el("a", { class: "accion volver-lista en-movil", href: "#articulos" }, icono("izquierda"), ui("articulos")),
     a.investigacion && el("a", { class: "accion volver-articulo", href: `#articulos/${a.id}`, hidden: true }, icono("izquierda"), ui("volverSimulacion")),
-    modos(a, ui), zoom(ui), agrandar(ui), descarga(a, ui));
+    modos(a, ui), zoom(ui), agrandar(ui), descargas("accion", el("span", { class: "texto" }, ui("descargarPdf")), (l) => rutaArticulo(a.id, l)));
 
 const lectura = (a: Articulo, autor: string, ui: Ui) =>
   el("article", { "data-articulo": a.id, hidden: true, "data-modo": a.simulacion ? "interactivo" : "lectura" },
@@ -44,7 +40,7 @@ const pregunta = (a: Articulo, autor: string, ui: Ui) =>
   el("div", { class: "pregunta", "data-pregunta": a.id },
     el("a", { href: `#articulos/${a.id}` },
       el("span", {}, el("b", {}, t(a.pregunta)), el("span", { class: "titulo-formal" }, t(a.titulo)),
-        el("span", { class: "dato suave" }, el("span", {}, ui(a.clase), `, ${a.anio}`), el("span", {}, `${a.minutos} `, ui("minLectura")))),
+        el("span", { class: "dato suave" }, el("span", {}, ui(a.clase), `, ${a.anio}`), el("span", {}, a.doi ? `DOI ${a.doi}` : ui(a.simulacion ? "formatoInteractivo" : "formatoPdf")))),
       miniatura(a)),
     el("div", { class: "solo-activa" }, enlaceDoi(a), accionesCita(a, autor, ui)));
 

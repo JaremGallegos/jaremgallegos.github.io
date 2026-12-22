@@ -5,6 +5,7 @@
 import type { Documento, Proyecto } from "../datos/esquemas.ts";
 import { bruto, clases, el, t } from "../nucleo/elementos.ts";
 import { icono } from "../nucleo/iconos.ts";
+import { marca } from "../nucleo/marcas.ts";
 import { agrandar, zoom, type Ui } from "./comunes.ts";
 import { vistaDe } from "./documentos.ts";
 
@@ -30,7 +31,8 @@ const indice = (p: Proyecto, ui: Ui) =>
     el("h2", { id: `titulo-${p.id}` }, t(p.pregunta)),
     el("p", { class: "nombre" }, t(p.nombre)),
     el("p", { class: "dato suave" },
-      el("span", {}, ui(p.tipo), ", ", el("span", { class: "minuscula" }, ui(p.sector))), el("span", {}, p.herramientas.slice(0, 3).join(", "))),
+      el("span", {}, ui(p.tipo), ", ", el("span", { class: "minuscula" }, ui(p.sector)))),
+    p.herramientas.length > 0 && el("ul", { class: "herramientas" }, p.herramientas.map((h) => el("li", {}, marca(h), h))),
     p.documentos.map((d, i) => entrada(d, i, p, ui)));
 
 export const modal = (p: Proyecto, ui: Ui) =>

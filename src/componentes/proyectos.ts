@@ -4,6 +4,7 @@
 import { SECTORES, TIPOS, type Proyecto } from "../datos/esquemas.ts";
 import { clases, el, t } from "../nucleo/elementos.ts";
 import { icono } from "../nucleo/iconos.ts";
+import { marca } from "../nucleo/marcas.ts";
 import { simulaciones } from "../simulaciones/indice.ts";
 import { escena, selectorIdioma, type Ui } from "./comunes.ts";
 
@@ -23,7 +24,7 @@ const tarjeta = (p: Proyecto, i: number, ui: Ui) =>
     escena(p.simulacion, simulaciones[p.simulacion]),
     el("div", { class: "cuerpo" },
       el("div", {}, el("h3", {}, t(p.nombre)), el("p", {}, t(p.resumen)),
-        p.herramientas.length > 0 && el("p", { class: "herramientas" }, p.herramientas.join(" · "))),
+        p.herramientas.length > 0 && el("ul", { class: "herramientas" }, p.herramientas.map((h) => el("li", {}, marca(h), h)))),
       el("a", { class: "play", href: `#proyecto/${p.id}` }, icono("play"), el("span", { class: "oculto" }, ui("abrirProyecto"), ": ", t(p.nombre)))));
 
 const fila = (p: Proyecto, i: number, ui: Ui) =>

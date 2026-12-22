@@ -1,12 +1,11 @@
 # El texto de cada artículo está en contenido/articulos/<id>.es.md y <id>.en.md
 # clase: tecnico | operativa     miniatura: intruso | salto | vibracion | engranaje | cable
-# "simulacion: cable" activa la versión interactiva. "doi" y "pdf" son opcionales.
+# "simulacion: cable" activa la versión interactiva. "doi" es opcional; el PDF se genera solo.
 - id: red-falla
   pregunta: { es: "Si tu red falla ahora, ¿quién se entera primero: tú o la ciudad?", en: "If your network fails now, who finds out first: you or the city?" }
   titulo: { es: "Redundancia sin interrupción: PRP y HSR en subestaciones IEC 61850", en: "Seamless redundancy: PRP and HSR in IEC 61850 substations" }
   clase: operativa
   anio: 2026
-  minutos: 2
   miniatura: cable
   simulacion: cable
   # doi: 10.5281/zenodo.0000000
@@ -33,7 +32,6 @@
   titulo: { es: Detección de movimiento lateral en redes industriales segmentadas, en: Detecting lateral movement in segmented industrial networks }
   clase: tecnico
   anio: 2026
-  minutos: 1
   miniatura: intruso
   ejemplo: true
 - id: air-gap
@@ -41,7 +39,6 @@
   titulo: { es: Límites del air gap en entornos de control industrial, en: Limits of the air gap in industrial control environments }
   clase: tecnico
   anio: 2026
-  minutos: 1
   miniatura: salto
   ejemplo: true
 - id: mantenimiento-riesgo
@@ -49,7 +46,6 @@
   titulo: { es: Mantenimiento basado en riesgo con datos de CMMS, en: Risk-based maintenance with CMMS data }
   clase: tecnico
   anio: 2025
-  minutos: 1
   miniatura: vibracion
   ejemplo: true
 - id: parches-continuos
@@ -57,6 +53,5 @@
   titulo: { es: Gestión de parches en sistemas de operación continua, en: Patch management in continuously operating systems }
   clase: tecnico
   anio: 2025
-  minutos: 1
   miniatura: engranaje
   ejemplo: true

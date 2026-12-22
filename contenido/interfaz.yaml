@@ -33,7 +33,10 @@ interactivo: { es: Interactivo, en: Interactive }
 lectura: { es: Lectura, en: Reading }
 tecnico: { es: Artículo técnico, en: Technical article }
 operativa: { es: Investigación operativa, en: Operational research }
-minLectura: { es: min de lectura, en: min read }
+formatoInteractivo: { es: Interactivo y PDF, en: Interactive and PDF }
+formatoPdf: { es: Lectura y PDF, en: Reading and PDF }
+comoCitar: { es: Cómo citar, en: How to cite }
+borrador: { es: Borrador, en: Draft }
 copiarDoi: { es: Copiar DOI, en: Copy DOI }
 citar: { es: Citar, en: Cite }
 copiado: { es: Copiado, en: Copied }

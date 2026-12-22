@@ -21,7 +21,7 @@ const generar = () => spawnSync(process.execPath, [join(RAIZ, "src/generar.ts")]
 
 generar();
 let espera: NodeJS.Timeout | undefined;
-for (const carpeta of ["contenido", "src", "archivos"])
+for (const carpeta of ["contenido", "src", "archivos", "plantillas"])
   watch(join(RAIZ, carpeta), { recursive: true }, () => {
     clearTimeout(espera);
     espera = setTimeout(() => generar() && abiertos.forEach((r) => r.write("data: listo\n\n")), 150);

@@ -33,6 +33,7 @@ export const modal: Hoja = {
   ".indice h2": { fontWeight: 650, fontStretch: "106%", letterSpacing: "-.025em", lineHeight: 1.06, textWrap: "balance" },
   ".indice .nombre": { fontSize: 15, marginTop: 12 },
   ".indice .dato": { fontSize: 13, marginTop: 6 },
+  ".indice .herramientas": { color: c.suaveClaro, marginBottom: 22 },
   ".documento": { display: "grid", alignItems: "center", width: "100%", textAlign: "left", borderTop: `1px solid ${c.lineaClara}`, position: "relative" },
   ".documento svg": { background: c.fondo, borderRadius: 5, width: "100%" },
   ".documento b": { display: "block", fontWeight: 600, letterSpacing: "-.012em", lineHeight: 1.25, marginBottom: 2 },

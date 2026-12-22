@@ -44,7 +44,8 @@ export const computadora = cuando(ESCRITORIO, {
   ".estudios .dato": { fontSize: 12.5 },
   ".acciones": { flex: "none", marginTop: 14 },
   ".contacto": { ...perfil[".contacto"], marginTop: 14, fontSize: 13 },
-  ".contacto .icono": { display: "none" },
+  ".contacto .red": { padding: "0.25rem 0 0.25rem 0.9rem" },
+  ".contacto .red .icono": { width: 18, height: 18 },
 
   ".frase": { fontSize: 21, lineHeight: 1.32, marginBottom: 20, textWrap: "pretty" },
   ".empresa h3": { ...experiencia[".empresa h3"], fontSize: 13 },
@@ -71,7 +72,7 @@ export const computadora = cuando(ESCRITORIO, {
   ".modal .cabecera": { ...modal[".cabecera"], gridColumn: 2, padding: "1.375rem 2rem 1.5rem 2.25rem", fontSize: 17 },
   ".indice": { gridColumn: 2, padding: "0 2rem 1.25rem 2.25rem", overflowY: "auto", scrollbarWidth: "thin" },
   ".indice h2": { ...modal[".indice h2"], fontSize: 29 },
-  ".indice .dato": { fontSize: 12.5, margin: "0.375rem 0 1.625rem" },
+  ".indice .dato": { fontSize: 12.5, margin: "0.375rem 0 0.75rem" },
   ".documento": { ...modal[".documento"], gridTemplateColumns: "5.5rem minmax(0,1fr)", gap: 20, padding: "0.875rem 0" },
   ".documento b": { ...modal[".documento b"], fontSize: 20 },
   ".panel": { height: "100%", display: "grid", gridTemplateRows: "4rem minmax(0,1fr) auto" },

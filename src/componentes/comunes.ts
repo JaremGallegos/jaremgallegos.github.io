@@ -1,7 +1,7 @@
 /*
  * Piezas que usa más de un componente. Si la usa uno solo, vive con él.
  */
-import { IDIOMAS, type Bi } from "../nucleo/bi.ts";
+import { IDIOMAS, type Bi, type Idioma } from "../nucleo/bi.ts";
 import { bruto, el, t, type Hijo, type Nodo } from "../nucleo/elementos.ts";
 import { icono, type Icono } from "../nucleo/iconos.ts";
 import type { Cuadro, Simulacion } from "../simulaciones/trazos.ts";
@@ -22,6 +22,10 @@ export const selectorIdioma = (ui: Ui) =>
 /* El texto existe siempre, aunque los estilos lo oculten: un icono solo no le dice nada a un lector de pantalla. */
 export const conIcono = (etiqueta: "a" | "button", atributos: Record<string, string | boolean | undefined>, nombre: Icono, texto: Hijo) =>
   el(etiqueta, { ...(etiqueta === "button" && { type: "button" }), ...atributos }, icono(nombre), el("span", { class: "texto" }, texto));
+
+/* Un enlace por idioma: el PDF en español no le sirve a quien lee en inglés. */
+export const descargas = (clase: string, contenido: Hijo, ruta: (idioma: Idioma) => string) =>
+  IDIOMAS.map((l) => el("a", { class: clase, lang: l, href: ruta(l), download: true }, icono("descargar"), contenido));
 
 export const externo = { target: "_blank", rel: "noopener" };
 

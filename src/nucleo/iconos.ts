@@ -2,7 +2,7 @@
  * Iconos del sitio, todos sobre una cuadrícula de 16 x 16.
  *
  * LINEA son trazos simples. RELLENO son dibujos con más de una pieza.
- * No hay logotipos de marcas y no debe haberlos: no son nuestros.
+ * Los logotipos de marcas no van aquí: están en marcas.ts.
  */
 import { bruto, type Nodo } from "./elementos.ts";
 
@@ -38,7 +38,6 @@ const RELLENO = {
     '<path d="M8 1l6 3.500v7L8 15l-6-3.500v-7z" fill="currentColor"/><path d="M2.500 4.800L8 8l5.500-3.200M8 8v6.500" stroke="#131519" stroke-width="1.300" fill="none"/>',
   play: '<path d="M4 1.500l10 6.500-10 6.500z" fill="currentColor"/>',
   pausa: '<path d="M3.500 2h3v12h-3zM9.500 2h3v12h-3z" fill="currentColor"/>',
-  enlace: '<path d="M6.500 9.500l3-3M7 4.500l1.500-1.500a3 3 0 0 1 4.500 4.500L11.500 9M9 11.500L7.500 13A3 3 0 0 1 3 8.500L4.500 7" fill="none" stroke="currentColor" stroke-width="1.500"/>',
 };
 const trazo = (d: string) => `<path d="${d}" fill="none" stroke="currentColor" stroke-width="1.5"/>`;
 const deLinea = Object.fromEntries(Object.entries(LINEA).map(([nombre, d]) => [nombre, trazo(d)])) as Record<keyof typeof LINEA, string>;

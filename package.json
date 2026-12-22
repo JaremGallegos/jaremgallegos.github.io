@@ -8,6 +8,7 @@
   "scripts": {
     "dev": "node src/servidor.ts",
     "revisar": "tsc --noEmit",
+    "muestra": "node src/muestra.ts",
     "generar": "npm run revisar && node src/generar.ts"
   },
   "dependencies": {
@@ -16,8 +17,10 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@myriaddreamin/typst-ts-node-compiler": "^0.7.0",
     "@types/node": "^26.6.12",
     "esbuild": "^0.28.2",
+    "simple-icons": "^16.41.0",
     "typescript": "^7.1.2"
   }
 }
