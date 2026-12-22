@@ -1,0 +1,79 @@
+# Textos de botones y etiquetas del sitio.
+perfil: { es: Perfil, en: Profile }
+experiencia: { es: Experiencia, en: Experience }
+proyectos: { es: Proyectos, en: Projects }
+proyecto: { es: Proyecto, en: Project }
+articulos: { es: Artículos, en: Articles }
+portafolio: { es: Portafolio, en: Portfolio }
+descargarCv: { es: Descargar CV, en: Download CV }
+correo: { es: Correo, en: Email }
+todos: { es: Todos, en: All }
+industriales: { es: Industriales, en: Industrial }
+redes: { es: Redes, en: Networks }
+informacion: { es: Información, en: Information }
+sector: { es: Sector, en: Sector }
+energia: { es: Energía, en: Energy }
+telecomunicaciones: { es: Telecomunicaciones, en: Telecommunications }
+mineria: { es: Minería, en: Mining }
+sinResultados: { es: No hay proyectos con ese filtro., en: No projects match that filter. }
+abrirProyecto: { es: Abrir el proyecto, en: Open project }
+cerrar: { es: Cerrar, en: Close }
+agrandar: { es: Agrandar, en: Enlarge }
+reducir: { es: Reducir, en: Shrink }
+descargar: { es: Descargar, en: Download }
+descargarPdf: { es: Descargar PDF, en: Download PDF }
+abrirRepositorio: { es: Abrir el repositorio, en: Open the repository }
+diagrama: { es: Diagrama, en: Diagram }
+repositorio: { es: Repositorio en GitHub, en: GitHub repository }
+pausar: { es: Pausar, en: Pause }
+reproducir: { es: Reproducir, en: Play }
+acercar: { es: Acercar, en: Zoom in }
+alejar: { es: Alejar, en: Zoom out }
+interactivo: { es: Interactivo, en: Interactive }
+lectura: { es: Lectura, en: Reading }
+tecnico: { es: Artículo técnico, en: Technical article }
+operativa: { es: Investigación operativa, en: Operational research }
+minLectura: { es: min de lectura, en: min read }
+copiarDoi: { es: Copiar DOI, en: Copy DOI }
+citar: { es: Citar, en: Cite }
+copiado: { es: Copiado, en: Copied }
+volverSimulacion: { es: Volver al artículo, en: Back to the article }
+evidencias: { es: Evidencias, en: Evidence }
+siguienteArticulo: { es: Siguiente artículo, en: Next article }
+verInvestigacion: { es: Ver la investigación operativa, en: See the operational research }
+entorno: { es: Entorno, en: Setting }
+periodo: { es: Periodo, en: Period }
+rol: { es: Mi rol, en: My role }
+equipos: { es: Equipos, en: Equipment }
+problema: { es: Problema en operación, en: Problem in operation }
+medicion: { es: Medición inicial, en: Initial measurement }
+intervencion: { es: Intervención, en: Intervention }
+resultado: { es: Resultado medido, en: Measured result }
+lecciones: { es: Límites y lecciones, en: Limits and lessons }
+antes: { es: Antes, en: Before }
+despues: { es: Después, en: After }
+borrador: { es: Borrador con datos de ejemplo, en: Draft with sample data }
+idioma: { es: Idioma, en: Language }
+camaraLenta: { es: Simulación en cámara lenta, en: Slow-motion simulation }
+sinRed: { es: sin red, en: without network }
+avisosPerdidos: { es: avisos perdidos, en: lost messages }
+rele: { es: Relé, en: Relay }
+interruptor: { es: Interruptor, en: Breaker }
+avisa: { es: Avisa, en: Warns }
+recibe: { es: Recibe, en: Receiving }
+sinSenal: { es: Sin señal, en: No signal }
+cortar: { es: Cortar el cable, en: Cut the cable }
+buscando: { es: Buscando otra ruta…, en: Looking for another path… }
+dosCopias: { es: Probar con dos copias, en: Try with two copies }
+continuar: { es: Continuar, en: Continue }
+repetir: { es: Repetir, en: Repeat }
+paso1t: { es: Dos equipos conversan. De eso depende la luz., en: Two devices are talking. The lights depend on it. }
+paso1p: { es: "Este relé vigila una línea eléctrica. Si detecta una falla, avisa al interruptor para que corte a tiempo. Ahora prueba algo: corta el cable.", en: "This relay watches a power line. If it detects a fault, it warns the breaker to trip in time. Now try something: cut the cable." }
+paso2t: { es: "La red busca otro camino. Mientras tanto, nadie escucha.", en: "The network looks for another path. Meanwhile, nobody is listening." }
+paso2p: { es: "Cada punto rojo es un aviso que el interruptor nunca recibió. En esta simulación, la red tarda un segundo en encontrar otra ruta.", en: "Every red dot is a message the breaker never received. In this simulation, the network takes one second to find another path." }
+paso3t: { es: ¿Y si cada aviso viajara dos veces?, en: What if every message traveled twice? }
+paso3p: { es: PRP envía dos copias por dos redes distintas. El interruptor usa la primera que llega y descarta la otra. Vuelve a cortar el cable., en: PRP sends two copies over two separate networks. The breaker uses the first to arrive and discards the other. Cut the cable again. }
+paso4t: { es: Mismo corte. Cero avisos perdidos., en: Same cut. Zero lost messages. }
+paso4p: { es: "La copia que iba por la otra red llegó a tiempo. No hubo que recuperarse de nada, porque el interruptor nunca dejó de recibir.", en: "The copy on the other network arrived in time. There was nothing to recover from, because the breaker never stopped receiving." }
+paso5t: { es: Eso fue la simulación. Ahora mira lo que pasó en operación., en: That was the simulation. Now see what happened in operation. }
+paso5p: { es: "El problema real, lo que se hizo, lo que se midió y lo que no salió como se esperaba.", en: "The real problem, what was done, what was measured and what did not go as expected." }

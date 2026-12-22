@@ -1,0 +1,78 @@
+# tipo: industriales | redes | informacion
+# sector: energia | telecomunicaciones | mineria
+# simulacion: subestacion | cluster | dmz | fabric  (están en src/simulaciones)
+# documentos: el video va primero y dura 60 segundos como máximo.
+- id: subestacion-scada
+  nombre: { es: Subestación SCADA 220kV, en: 220kV SCADA Substation }
+  resumen: { es: Eliminé el riesgo de corte eléctrico al migrar 48 relés a un anillo PRP/HSR., en: Removed the risk of power outage by migrating 48 relays to a PRP/HSR ring. }
+  pregunta: { es: ¿Qué se apaga cuando se corta un solo cable?, en: What goes dark when a single cable is cut? }
+  tipo: industriales
+  sector: energia
+  herramientas: [Python, "C#", Structured Text, IEC 61850]
+  simulacion: subestacion
+  ejemplo: true
+  documentos:
+    - clase: video # agrega "archivo: videos/subestacion.mp4" y "segundos: 60"
+      nombre: { es: Video del proyecto, en: Project video }
+      titulo: { es: Un cable cortado ya no apaga nada., en: A cut cable no longer turns anything off. }
+      texto: { es: Eliminé el riesgo de corte eléctrico al migrar 48 relés a un anillo PRP/HSR., en: Removed the risk of power outage by migrating 48 relays to a PRP/HSR ring. }
+    - clase: diagrama
+      dibujo: anillo
+      nombre: { es: Arquitectura de red, en: Network architecture }
+      titulo: { es: Dos redes independientes y un anillo., en: Two independent networks and one ring. }
+      texto: { es: "El centro de control llega a los 48 relés por la red A y por la red B a la vez. Si una se corta, la otra ya está entregando el mensaje.", en: "The control center reaches all 48 relays over network A and network B at once. If one is cut, the other is already delivering the message." }
+    - clase: diagrama
+      dibujo: flujo
+      nombre: { es: Flujo de datos, en: Data flow }
+      titulo: { es: Cada mensaje sale dos veces y se usa una., en: Every message leaves twice and is used once. }
+      texto: { es: El receptor se queda con la primera copia que llega y descarta la segunda., en: The receiver keeps the first copy to arrive and discards the second. }
+    - clase: pdf # agrega "archivo: pdf/planos.pdf"
+      nombre: { es: Planos, en: Drawings }
+      titulo: { es: Planos del proyecto., en: Project drawings. }
+      texto: { es: "[Sube una versión sin direcciones IP, ubicaciones ni nombres de clientes.]", en: "[Upload a version without IP addresses, locations or client names.]" }
+    - clase: codigo # agrega "enlace: https://github.com/..."
+      nombre: { es: Código, en: Code }
+      titulo: { es: El código del proyecto., en: The project code. }
+      texto: { es: "[Explica en una frase qué hace el código.]", en: "[Explain in one sentence what the code does.]" }
+- id: cluster-edge
+  nombre: { es: Cluster Edge Air-Gapped, en: Air-Gapped Edge Cluster }
+  resumen: { es: "Llevé resiliencia cloud a una planta petroquímica desconectada, con K3s y Ceph local.", en: "Brought cloud resilience to a disconnected petrochemical plant, with K3s and local Ceph." }
+  pregunta: { es: ¿Quién sostiene la planta si no hay nube a la cual llamar?, en: Who keeps the plant running when there is no cloud to call? }
+  tipo: informacion
+  sector: energia
+  herramientas: [Go, Kubernetes, Terraform, Ceph]
+  simulacion: cluster
+  ejemplo: true
+  documentos:
+    - clase: video
+      nombre: { es: Video del proyecto, en: Project video }
+      titulo: { es: Cae un nodo y la planta no se entera., en: A node fails and the plant never notices. }
+      texto: { es: Los otros dos nodos tienen los datos replicados y toman el trabajo., en: The other two nodes hold replicated data and take over the work. }
+- id: dmz-industrial
+  nombre: { es: DMZ Industrial Zero-Trust, en: Zero-Trust Industrial DMZ }
+  resumen: { es: Blindé la frontera IT/OT bajo IEC 62443 bloqueando el tráfico lateral no autorizado., en: Hardened the IT/OT boundary under IEC 62443 by blocking unauthorized lateral traffic. }
+  pregunta: { es: ¿Quién entró a tu planta sin que nadie le abriera?, en: Who got into your plant without anyone opening the door? }
+  tipo: redes
+  sector: mineria
+  herramientas: [Python, Go, TypeScript, IEC 62443]
+  simulacion: dmz
+  ejemplo: true
+  documentos:
+    - clase: video
+      nombre: { es: Video del proyecto, en: Project video }
+      titulo: { es: Solo pasa lo que está autorizado., en: Only what is authorized gets through. }
+      texto: { es: Todo lo demás se detiene en la frontera sin frenar el control de la planta., en: Everything else stops at the boundary without slowing plant control. }
+- id: fabric-spine-leaf
+  nombre: { es: Fabric Spine-Leaf Tier IV, en: Tier IV Spine-Leaf Fabric }
+  resumen: { es: "[Resume el proyecto en una frase: qué problema había y qué cambió.]", en: "[Sum up the project in one sentence: the problem and what changed.]" }
+  pregunta: { es: ¿Cuántos equipos pueden fallar antes de que alguien lo note?, en: How many devices can fail before anyone notices? }
+  tipo: redes
+  sector: telecomunicaciones
+  herramientas: [] # por ejemplo: [Ansible, BGP]
+  simulacion: fabric
+  ejemplo: true
+  documentos:
+    - clase: video
+      nombre: { es: Video del proyecto, en: Project video }
+      titulo: { es: Todos los caminos trabajan a la vez., en: Every path works at once. }
+      texto: { es: "Si un equipo central cae, el tráfico ya tiene otro por donde ir.", en: "If a core device fails, traffic already has another way through." }

@@ -1,0 +1,20 @@
+# El primero de la lista lleva el punto grande naranja.
+- titulo: { es: Bach. Ingeniería de Sistemas, en: B.Sc. Systems Engineering }
+  lugar: UPC
+  promedio: 19.71/20
+  periodo: 2026 – 2028
+- titulo: { es: 2.ª Esp. Ingeniería de Telecomunicaciones, en: "2nd Specialization, Telecommunications Engineering" }
+  lugar: UNSA
+  periodo: { es: hasta 2028, en: until 2028 }
+- titulo: { es: Bach. Téc. Gestión de Mantenimiento de Maquinarias, en: Tech. Bach. Machinery Maintenance Management }
+  lugar: Cibertec
+  promedio: 19.63/20
+  # periodo: falta la fecha
+- titulo: { es: Bach. Téc. Administración de Redes y Comunicaciones, en: Tech. Bach. Networks and Communications Administration }
+  lugar: Cibertec
+  promedio: 19.72/20
+  periodo: 2025 – 2027
+- titulo: { es: Téc. Computación e Informática, en: "Prof. Technician, Computing and Informatics" }
+  lugar: Cibertec
+  promedio: 19.54/20
+  periodo: 2023 – 2025

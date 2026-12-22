@@ -1,0 +1,23 @@
+{
+  "name": "portafolio",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "node src/servidor.ts",
+    "revisar": "tsc --noEmit",
+    "generar": "npm run revisar && node src/generar.ts"
+  },
+  "dependencies": {
+    "marked": "^18.4.2",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.1.2"
+  }
+}

@@ -1,49 +1,78 @@
-<a href="https://github.com/JaremGallegos/miemacs.git"><img align="center" src="/assets/PC-EMACS-MIEMACS.png"></a>
+# Portafolio de Joseph Gallegos
 
-<!-- badges -->
-<div>
-    <!-- Recursos y Lenguajes de Programación  https://simpleicons.org/ -->
-  <p align="right">
-    <a href="https://lisp-lang.org/learn/"><img alt="Common Lisp" src="https://img.shields.io/badge/-Common%20Lisp-%23414549?style=flat-square&logo=commonlisp"></a>
-    <a href="https://www.gnu.org/software/emacs/manual/html_node/elisp/index.html"><img alt="Emacs Lisp" src="https://img.shields.io/badge/-Emacs%20Lisp-%23414549?style=flat-square&logo=commonlisp"></a>
-    <a href="https://typst.app/docs/"><img alt="Typst" src="https://img.shields.io/badge/-Typst-%23414549?style=flat-square&logo=typst&logoColor=%23ffffff"></a>
-    <a href="https://developer.mozilla.org/en-US/docs/Web/XML"><img alt="XML" src="https://img.shields.io/badge/-XML-%23414549?style=flat-square&logo=xml&logoColor=%23ffffff"></a>
-    <a href="https://toml.io/en/v1.0.0"><img alt="TOML" src="https://img.shields.io/badge/-TOML-%23414549?style=flat-square&logo=toml&logoColor=%23ffffff"></a>
-    <a href="https://learn.microsoft.com/en-us/powershell/scripting/learn/ps101/00-introduction?view=powershell-7.5"><img alt="PowerShell" src="https://img.shields.io/badge/-PowerShell-%23414549?style=flat-square&logo=gnometerminal"></a>
-    <a href="https://git-scm.com/docs"><img alt="Git" src="https://img.shields.io/badge/-Git-%23414549?style=flat-square&logo=git&logoColor=%23ffffff"></a><br>
-    <a href="https://www.gnu.org/doc/doc.html"><img alt="GNU" src="https://img.shields.io/badge/-GNU-%23414549?style=flat-square&logo=gnu&logoColor=%23ffffff"></a>
-    <a href="https://www.gnu.org/software/emacs/documentation.html"><img alt="GNU Emacs" src="https://img.shields.io/badge/-GNU%20Emacs-%23414549?style=flat-square&logo=gnuemacs&logoColor=%23ffffff"></a>
-    <a href="https://www.uml.org/what-is-uml.htm"><img alt="UML" src="https://img.shields.io/badge/-UML-%23414549?style=flat-square&logo=uml&logoColor=%23ffffff"></a>
-    <a href="https://docs.gitlab.com/"><img alt="GitLab" src="https://img.shields.io/badge/-GitLab-%23414549?style=flat-square&logo=gitlab&logoColor=%23ffffff"></a>
-    <a href="https://pages.github.com/"><img alt="GitHub Pages" src="https://img.shields.io/badge/-GitHub%20Pages-%23414549?style=flat-square&logo=githubpages&logoColor=%23ffffff"></a>
-    <a href="https://help.figma.com/hc/en-us"><img alt="Figma" src="https://img.shields.io/badge/-Figma-%23414549?style=flat-square&logo=figma&logoColor=%23ffffff"></a>
-  </p>
-</div>
-<br>
+Sitio hecho solo con TypeScript, YAML y Markdown. Sin React ni otro framework.
+El HTML se genera solo: no hay ninguno que mantener.
 
-<!-- Descripcion -->
-This site is built using React, Javascript/TypeScript, and Node-sass. I hae a terrible eye for design, so I borrowed the theme from an HTML5Up template. I did build the site completely from scratch on my own, as the original was not built using React.
-<br>
+## Usarlo en tu computadora
 
-### Links
-- [Tiny PNG](https://tinypng.com/)
-- [React-Scroll](https://www.npmjs.com/package/react-scroll)
-- [HTML5UP Templates](https://html5up.net/)
-- [Font Awesome](https://fontawesome.com/)
----
-### Features
-- Smooth scroll was implemented using the React-Scroll NPM package.
-- All GitHub repos are linked for each project
----
-### Projects
-> Projects are read in dynamically from 'projects.js'. The 'Live Site' link is conditionally rendered if there is an associated live site. All images are compressed to be under 1MB using tinyPng website.
----
-### Skills
-> Skills are dynamically parsed in from skillsData.js file. They maintain their positioning through the use of css rule: 'display: table'.
-I decided to rank my skills by 2 categories: 'Top Skills' and 'Other Skills'. Top skills are those that I am fairly comfortable using and have had plenty of hands on experience with. The 'Other Skills' are those that I have learned and used maybe once, so I am not as fluent but do have some exposure to.
----
-### Testing
-> Unit testing with React-Testing-Library/Jest. Still adding test coverage in the future, this site is nowhere near fully tested.
+Necesitas [Node.js](https://nodejs.org) 22.18 o superior.
 
-### Proyectos Relacionados
->
+```bash
+npm install     # solo la primera vez
+npm run dev     # abre http://localhost:4321 y se actualiza al guardar
+```
+
+## Qué editar
+
+| Quieres… | Edita |
+|---|---|
+| Nombre, cargo, foto, correo, certificaciones | `contenido/perfil.yaml` |
+| Estudios | `contenido/estudios.yaml` |
+| Trabajos y puestos | `contenido/experiencia.yaml` |
+| Proyectos, video y documentos | `contenido/proyectos.yaml` |
+| Lista de artículos e investigaciones | `contenido/articulos.yaml` |
+| Texto de un artículo | `contenido/articulos/<id>.es.md` y `<id>.en.md` |
+| Textos de los botones | `contenido/interfaz.yaml` |
+| Fotos, videos y PDF | `archivos/` |
+| Colores y letras | `src/estilos/tema.ts` |
+
+Todo texto visible lleva dos versiones:
+
+```yaml
+cargo: { es: Técnico de redes, en: Network technician }
+```
+
+Si un texto contiene dos puntos o una coma dentro de `{ }`, ponlo entre comillas.
+
+## Datos de ejemplo
+
+Lo que lleva `ejemplo: true` no es información real. Mientras quede alguno, el sitio
+muestra el aviso "Borrador con datos de ejemplo" y pide a los buscadores que no lo muestren.
+Al reemplazar un dato, borra su `ejemplo: true`. `npm run generar` lista los que faltan.
+
+## Publicar
+
+1. En GitHub: **Settings → Pages → Source → GitHub Actions** (ya está activado en este repositorio).
+2. Sube tus cambios a la rama `master`. Se publica solo en un par de minutos.
+
+Si un YAML tiene un error, no se publica nada y la pestaña **Actions** dice qué corregir.
+
+## Cómo está organizado `src/`
+
+| Carpeta | Qué hace |
+|---|---|
+| `datos/` | Lee `contenido/` y comprueba que esté completo |
+| `nucleo/` | Crea los elementos de la página y los iconos |
+| `componentes/` | Dibuja cada parte: perfil, experiencia, proyectos, modal y artículos |
+| `simulaciones/` | Animaciones y diagramas; no conocen la página |
+| `estilos/` | Un archivo por sección, más computadora, celular e impresión |
+| `navegador/` | Lo que ocurre al pulsar; un archivo por tarea |
+
+## Reglas del código
+
+Sigue los principios SOLID, aplicados así:
+
+- **Una responsabilidad por archivo.** `navegador/principal.ts` solo enciende las piezas.
+- **Se amplía sin tocar lo demás.** Una simulación nueva es su archivo y una línea en
+  `simulaciones/indice.ts`. Un tipo de documento nuevo va en el esquema y en `componentes/documentos.ts`.
+- **Todas las simulaciones cumplen el mismo contrato** (`Simulacion`) y son intercambiables.
+- **Cada componente recibe solo lo que dibuja**, no todo el contenido.
+- **La carga depende de un `Lector`**, no del disco. Solo `generar.ts` elige cuál.
+
+Los comentarios van en bloque, antes del código, y explican **por qué**. Lo que hace una línea
+lo dice la línea; si necesita un comentario para entenderse, reescríbela.
+
+## Antes de subir archivos
+
+El repositorio es público. No subas direcciones IP, contraseñas, ubicaciones ni nombres de
+clientes: aunque borres el archivo después, queda en el historial.

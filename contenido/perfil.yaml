@@ -1,0 +1,30 @@
+# Tus datos personales. Todo texto visible lleva español (es) e inglés (en).
+nombre: Joseph
+apellido: Gallegos
+cargo:
+  es: Especialista en Integración de Infraestructura Crítica IT/OT
+  en: IT/OT Critical Infrastructure Integration Specialist
+foto:
+  archivo: fotos/perfil.jpg
+  ejemplo: true # quita esta línea cuando pongas tu foto original
+mensajeFoto:
+  es: Operación continua 24/7 donde un segundo de caída no es opción.
+  en: 24/7 continuous operation, where one second of downtime is not an option.
+correo: jaremgallegosp@gmail.com
+linkedin: https://www.linkedin.com/in/jaremgallegos/
+github: https://github.com/JaremGallegos
+# Si pones un PDF en archivos/pdf, el botón lo descarga. Sin PDF, arma el CV con estos datos.
+# cv: { es: pdf/cv-es.pdf, en: pdf/cv-en.pdf }
+
+# Iconos disponibles: escudo, medalla, cubo, servidor, terminal, nube, codigo
+# Deja solo las que tengas y quita "ejemplo: true" de cada una.
+certificaciones:
+  - { nombre: IEC 62443, icono: escudo, destacada: true, ejemplo: true }
+  - { nombre: CCIE, icono: medalla, ejemplo: true }
+  - { nombre: CISSP, icono: escudo, ejemplo: true }
+  - { nombre: GICSP, icono: escudo, ejemplo: true }
+  - { nombre: CKA, icono: cubo, ejemplo: true }
+  - { nombre: CDCP, icono: servidor, ejemplo: true }
+  - { nombre: RHCE, icono: terminal, ejemplo: true }
+  - { nombre: AWS, icono: nube, ejemplo: true }
+  - { nombre: ITIL, icono: codigo, ejemplo: true }

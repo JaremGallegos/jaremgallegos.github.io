@@ -1,0 +1,49 @@
+# Una empresa puede tener varios puestos: escríbelos del más reciente al más antiguo.
+# Quita "ejemplo: true" cuando los datos sean tuyos.
+frase:
+  fuerte: { es: "Más de 9 años operando redes que no pueden caerse:", en: "9+ years running networks that cannot go down:" }
+  suave: { es: "subestaciones, plantas industriales y centros de datos Tier IV.", en: "substations, industrial plants and Tier IV data centers." }
+  ejemplo: true
+empresas:
+  - nombre: GridCore Energy Systems
+    periodo: { es: 2020 – hoy, en: 2020 – present }
+    ejemplo: true
+    puestos:
+      - cargo: Lead IT/OT Infrastructure
+        periodo: { es: 2022 – hoy, en: 2022 – present }
+        cifra: 94%
+        resultado: { es: menos incidencias críticas, en: fewer critical incidents }
+        detalle: { es: Latencia SCADA por debajo de 5 ms en 48 subestaciones., en: SCADA latency under 5 ms across 48 substations. }
+        medios:
+          - { imagen: fotos/gabinete-1.jpg, texto: { es: Gabinete de control, en: Control cabinet } }
+          - { imagen: fotos/gabinete-2.jpg, texto: { es: Gabinete abierto con módulos, en: Open cabinet with modules } }
+          - { texto: { es: Informe, en: Report } } # agrega "pdf: pdf/informe.pdf"
+          - { texto: { es: Plano, en: Drawing } }
+      - cargo: OT Network Architect
+        periodo: 2020 – 2022
+        cifra: 45%
+        resultado: { es: menos tiempo de despliegue, en: less deployment time }
+        detalle: { es: Plantillas IEC 61850 estandarizadas., en: Standardized IEC 61850 templates. }
+        medios:
+          - { imagen: fotos/rack.jpg, texto: { es: Rack de comunicaciones, en: Communications rack } }
+          - { imagen: fotos/rele.jpg, texto: { es: Relé de protección, en: Protection relay } }
+  - nombre: Iberia Industrial Automation
+    periodo: 2019 – 2020
+    ejemplo: true
+    puestos:
+      - cargo: Senior Network & OT
+        cifra: 68%
+        resultado: { es: menos superficie de ataque, en: less attack surface }
+        detalle: { es: 14 plantas segmentadas con arquitectura Purdue., en: 14 plants segmented with the Purdue model. }
+        medios:
+          - { imagen: fotos/controlador.jpg, texto: { es: Controlador industrial, en: Industrial controller } }
+  - nombre: Vortex Hosting Tier IV
+    periodo: 2017 – 2019
+    ejemplo: true
+    puestos:
+      - cargo: Data Center Engineer
+        cifra: 52%
+        resultado: { es: menos tiempo de recuperación, en: less recovery time }
+        detalle: { es: Failover BGP automatizado en NOC 24/7., en: Automated BGP failover in a 24/7 NOC. }
+        medios:
+          - { imagen: fotos/cableado.jpg, texto: { es: Cableado de centro de datos, en: Data center cabling } }

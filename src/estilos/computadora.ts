@@ -1,0 +1,126 @@
+/*
+ * Medidas para pantallas anchas.
+ *
+ * Todo se calcula sobre el diseño de 1440 x 900 y crece con la ventana.
+ * No metas aquí colores ni letras: eso es de cada sección.
+ */
+import { cuando, type Estilo } from "./hoja.ts";
+import { fila, vacio } from "./piezas.ts";
+import { base } from "./base.ts";
+import { perfil } from "./perfil.ts";
+import { experiencia } from "./experiencia.ts";
+import { proyectos } from "./proyectos.ts";
+import { modal } from "./modal.ts";
+import { articulos } from "./articulos.ts";
+import { color as c, ESCRITORIO, letra } from "./tema.ts";
+
+const franja: Estilo = { background: c.claro, color: c.fondo, display: "grid", placeItems: "center", fontSize: 15, fontWeight: 600, transition: "background .2s" };
+export const computadora = cuando(ESCRITORIO, {
+  html: { fontSize: "clamp(14px,min(1.1111vw,1.7778vh),30px)" },
+  ".en-movil,.pestanas,.fila>.icono": { display: "none" },
+  ".portafolio": { height: "100dvh", display: "grid", gridTemplateColumns: "minmax(0,264fr) minmax(0,392fr) minmax(0,560fr) 3.25rem", columnGap: 44, paddingLeft: 40, overflow: "hidden" },
+  ".columna": { padding: "2.5rem 0", height: "100dvh", display: "flex", flexDirection: "column", minHeight: 0 },
+  ".columna h2": { fontSize: 17, fontWeight: 600, lineHeight: 1.45 },
+  ".columna>header": { display: "flex", justifyContent: "space-between", alignItems: "center", height: 25, marginBottom: 22, flex: "none" },
+  ".perfil .idioma,.experiencia .idioma": { display: "none" },
+  ".desplaza": { flex: "1 1 0", minHeight: 0 },
+  ".franja": franja,
+  ".franja:hover": { background: c.naranja },
+  ".franja span": { writingMode: "vertical-rl", transform: "rotate(180deg)" },
+  ".franja.oscura": { ...franja, background: c.fondo, color: c.claro },
+  ".franja.oscura:hover": { color: c.naranja, background: c.fondo },
+
+  ".foto": { height: "clamp(6rem,calc(100dvh - 43.5rem),12.75rem)", borderRadius: 4 },
+  ".foto>button:hover": { outline: `1.5px solid ${c.naranja}` },
+  ".foto>button:hover::after,.foto>button:hover .mensaje": { opacity: 1, transform: "none" },
+  ".perfil h1": { ...perfil[".perfil h1"], fontSize: 42, margin: "1.1rem 0 0.5rem" },
+  ".cargo": { fontSize: 15 },
+  ".certificaciones": { ...perfil[".certificaciones"], gap: "0.3rem 0.19rem", margin: "1rem 0 1.1rem" },
+  ".certificaciones li": { ...perfil[".certificaciones li"], padding: "0.4375rem 0.3125rem", fontSize: 11 },
+  ".estudios": { borderTop: `1px solid ${c.linea}`, padding: "0.875rem 0 0 0.375rem", marginLeft: -6 },
+  ".estudios li": { ...perfil[".estudios li"], fontSize: 13, paddingBottom: 11 },
+  ".estudios li:first-child .titulo": { fontWeight: 600, fontSize: 14 },
+  ".estudios .dato": { fontSize: 12.5 },
+  ".acciones": { flex: "none", marginTop: 14 },
+  ".contacto": { ...perfil[".contacto"], marginTop: 14, fontSize: 13 },
+  ".contacto .icono": { display: "none" },
+
+  ".frase": { fontSize: 21, lineHeight: 1.32, marginBottom: 20, textWrap: "balance" },
+  ".empresa h3": { ...experiencia[".empresa h3"], fontSize: 13 },
+  ".puesto": { display: "grid", gridTemplateColumns: "8.625rem minmax(0,1fr)", gap: 28 },
+  ".cifra": { ...experiencia[".cifra"], fontSize: 62 },
+  ".resultado": { ...experiencia[".resultado"], fontSize: 12.5 },
+  ".fecha,.detalle p": { fontSize: 13 },
+  ".varios .detalle::before": { content: vacio, position: "absolute", zIndex: 1, left: -17, top: 6, width: 7, height: 7, borderRadius: "50%", background: c.suave },
+  ".varios .actual .detalle::before": { background: c.naranja },
+  ".varios .puesto:not(:last-child) .detalle::after": { content: vacio, position: "absolute", left: -14.2, top: 10, bottom: -26, width: "1.5px", background: "#6f747d" },
+
+  ".filtros": { ...proyectos[".filtros"], gap: 26, fontSize: 15, margin: "0.125rem 0 1.125rem", lineHeight: 1.3 },
+  ".tarjeta .rotulos": { position: "absolute", zIndex: 1, left: 24, right: 24, top: "8%" },
+  ".tarjeta .escena": { background: "#171a1e", borderBottom: `1px solid ${c.linea}`, height: "clamp(11.5rem,calc(100dvh - 38.9rem),17.375rem)", display: "flex", alignItems: "flex-end", paddingTop: 44, paddingBottom: 22 },
+  ".tarjeta .escena svg": { width: "100%", height: "100%" },
+  ".tarjeta .cuerpo": { ...proyectos[".tarjeta .cuerpo"], padding: "1.375rem 1.5rem 1.5rem" },
+  ".tarjeta h3": { ...proyectos[".tarjeta h3"], fontSize: 25 },
+  ".lista": { marginTop: 16, paddingTop: 1 },
+  ".fila": { ...proyectos[".fila"], height: 62 },
+
+  ".modal": { ...modal[".modal"], width: "min(80rem,calc(100vw - 3rem))", height: "min(50.25rem,calc(100dvh - 2.5rem))", borderRadius: 10, boxShadow: "0 2rem 5rem rgba(0,0,0,.55)" },
+  ".marco": { ...modal[".marco"], display: "grid", gridTemplateColumns: "minmax(0,804fr) minmax(0,476fr)", gridTemplateRows: "auto minmax(0,1fr)", overflow: "hidden" },
+  ".visor": { gridRow: "1 / 3", gridColumn: 1, minHeight: 0 },
+  ".modal .cabecera": { ...modal[".cabecera"], gridColumn: 2, padding: "1.375rem 2rem 1.5rem 2.25rem", fontSize: 17 },
+  ".indice": { gridColumn: 2, padding: "0 2rem 1.25rem 2.25rem", overflowY: "auto", scrollbarWidth: "thin" },
+  ".indice h2": { ...modal[".indice h2"], fontSize: 29 },
+  ".indice .dato": { fontSize: 12.5, margin: "0.375rem 0 1.625rem" },
+  ".documento": { ...modal[".documento"], gridTemplateColumns: "5.5rem minmax(0,1fr)", gap: 20, padding: "0.875rem 0" },
+  ".documento b": { ...modal[".documento b"], fontSize: 20 },
+  ".panel": { height: "100%", display: "grid", gridTemplateRows: "4rem minmax(0,1fr) auto" },
+  ".barra": { ...base[".barra"], height: 64, padding: "0 2rem" },
+  ".modal .escenario": { ...modal[".modal .escenario"], borderTop: `1px solid ${c.linea}`, minHeight: 0 },
+  ".modal .escena": { background: "none", height: "100%", padding: "2.6rem 1.25rem 4.4rem", display: "flex", flexDirection: "column", gap: 20 },
+  ".modal .rotulos": { fontSize: 21, padding: "0 0.75rem" },
+  ".modal .escena svg": { flex: 1, minHeight: 0, width: "100%" },
+  ".controles": { ...modal[".controles"], left: 32, right: 32, bottom: 20 },
+  ".modal .explica": { ...base[".explica"], padding: "2.1rem 3.5rem 2.4rem", minHeight: 210 },
+  ".explica h2": { ...base[".explica h2"], fontSize: 38 },
+  ".explica p": { ...base[".explica p"], fontSize: 20.5, lineHeight: 1.5, marginTop: 14, maxWidth: 660 },
+  ".modal.grande .marco": { gridTemplateColumns: "minmax(0,1fr) 0" },
+  ".modal.grande .indice": { display: "none" },
+  ".modal.grande .cabecera": { position: "absolute", right: 0, top: 0, padding: "0.65rem 1.25rem", zIndex: 2 },
+  ".modal.grande .cabecera b": { display: "none" },
+  ".modal.grande .cabecera .cerrar": { background: c.claro, color: c.fondo },
+  ".modal.grande .barra": { paddingRight: 150 },
+  ".modal.grande .explica": { display: "none" },
+  ".modal.grande .panel": { gridTemplateRows: "4rem minmax(0,1fr)" },
+
+  ".articulos": { ...articulos[".articulos"], height: "100dvh", display: "grid", gridTemplateColumns: "3.25rem minmax(0,804fr) minmax(0,584fr)" },
+  ".lector": { minHeight: 0, background: c.fondo, borderLeft: `1px solid ${c.linea}` },
+  ".lector>article": { height: "100dvh", display: "grid", gridTemplateRows: "4rem minmax(0,1fr)" },
+  ".lector .barra": { ...base[".barra"], height: 64, padding: "0 2rem", justifyContent: "flex-start" },
+  ".lector .barra .agrandar": { marginLeft: "auto" },
+  ".interactivo": { display: "grid", gridTemplateRows: "minmax(0,1fr) auto auto", minHeight: 0 },
+  ".interactivo .escenario": { ...articulos[".interactivo .escenario"], padding: "3.6rem 0 2.2rem", gap: 20, minHeight: 0 },
+  ".aviso": { position: "absolute", left: 32, top: 24 },
+  ".interactivo svg:not(.icono)": { width: "100%", flex: 1, minHeight: 0, fontFamily: letra.titulos },
+  ".interactivo .explica": { ...base[".explica"], minHeight: 320, padding: "2.375rem 3.5rem 1.5rem", animation: "subir .35s ease-out" },
+  ".papel": { background: "#d3d5da", padding: "2rem 2rem 4rem" },
+  ".hoja": { ...articulos[".hoja"], maxWidth: 740, padding: "3.25rem 4.25rem 4rem", fontSize: 17, lineHeight: 1.55 },
+  ".hoja h1": { fontSize: 35 },
+  ".investigacion": { ...articulos[".investigacion"], padding: "2.25rem 3.5rem", overflowY: "auto" },
+  ".investigacion h1": { fontSize: 37 },
+  ".investigacion dl": { ...articulos[".investigacion dl"], gridTemplateColumns: "repeat(4,minmax(0,1fr))" },
+  ".lateral": { padding: "2.5rem 2.5rem 0 2.75rem", height: "100dvh", display: "flex", flexDirection: "column", minHeight: 0 },
+  ".lateral>header": { display: "flex", justifyContent: "space-between", alignItems: "center", height: 34, marginBottom: 26, flex: "none" },
+  ".lateral h2": { fontSize: 17, fontWeight: 600 },
+  ".pregunta>a": { ...articulos[".pregunta>a"], gridTemplateColumns: "minmax(0,1fr) 6.5rem", gap: 20 },
+  ".pregunta b": { ...articulos[".pregunta b"], fontSize: 20 },
+  ".pregunta:not(.activa) .solo-activa,.pregunta.activa .miniatura": { display: "none" },
+  ".pregunta.activa": { ...articulos[".pregunta"], padding: "1.375rem 0 1.625rem" },
+  ".pregunta.activa>a": { gridTemplateColumns: "minmax(0,1fr)" },
+  ".pregunta.activa b": { ...articulos[".gran-pregunta"], fontSize: 32, marginBottom: 14 },
+  ".evidencias": { ...articulos[".evidencias"], overflowY: "auto", paddingBottom: 24 },
+  ".gran-pregunta": { ...articulos[".gran-pregunta"], fontSize: 32 },
+  "body.grande .articulos": { gridTemplateColumns: "3.25rem minmax(0,1fr)" },
+  "body.grande .lateral": { display: "none" },
+  "body.grande .hoja": { maxWidth: 860 },
+  ".borrador": { ...base[".borrador"], bottom: 10 },
+});

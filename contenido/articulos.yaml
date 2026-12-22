@@ -1,0 +1,62 @@
+# El texto de cada artículo está en contenido/articulos/<id>.es.md y <id>.en.md
+# clase: tecnico | operativa     miniatura: intruso | salto | vibracion | engranaje | cable
+# "simulacion: cable" activa la versión interactiva. "doi" y "pdf" son opcionales.
+- id: red-falla
+  pregunta: { es: "Si tu red falla ahora, ¿quién se entera primero: tú o la ciudad?", en: "If your network fails now, who finds out first: you or the city?" }
+  titulo: { es: "Redundancia sin interrupción: PRP y HSR en subestaciones IEC 61850", en: "Seamless redundancy: PRP and HSR in IEC 61850 substations" }
+  clase: operativa
+  anio: 2026
+  minutos: 2
+  miniatura: cable
+  simulacion: cable
+  # doi: 10.5281/zenodo.0000000
+  ejemplo: true
+  investigacion:
+    entorno: { es: "[planta o laboratorio]", en: "[plant or lab]" }
+    periodo: { es: "[mes – mes, año]", en: "[month – month, year]" }
+    rol: { es: "[qué hiciste tú]", en: "[what you did]" }
+    equipos: { es: "[cantidad y tipo]", en: "[number and type]" }
+    problema: { es: "[Qué fallaba, desde cuándo y a quién afectaba.]", en: "[What was failing, since when and who it affected.]" }
+    medicion: { es: "[Qué mediste antes de tocar nada, con qué herramienta y durante cuánto tiempo.]", en: "[What you measured before touching anything, with which tool and for how long.]" }
+    intervencion: { es: "[Qué cambiaste, en qué orden y cómo evitaste detener el servicio.]", en: "[What you changed, in what order and how you avoided stopping the service.]" }
+    resultado: { es: "[La misma medición, repetida después del cambio.]", en: "[The same measurement, repeated after the change.]" }
+    antes: { valor: "[valor]", unidad: "[unidad]" }
+    despues: { valor: "[valor]", unidad: "[unidad]" }
+    lecciones: { es: "[Qué no funcionó y qué harías distinto.]", en: "[What did not work and what you would do differently.]" }
+    evidencias: # agrega "archivo: pdf/..." a cada una
+      - { icono: camara, nombre: { es: Fotos de campo, en: Field photos }, detalle: { es: "[cantidad] imágenes", en: "[number] images" } }
+      - { icono: barras, nombre: { es: Mediciones, en: Measurements }, detalle: { es: "[archivo] CSV", en: "[file] CSV" } }
+      - { icono: pulso, nombre: { es: Capturas de tráfico, en: Traffic captures }, detalle: { es: "[archivo] PCAP", en: "[file] PCAP" } }
+      - { icono: codigo, nombre: { es: Configuraciones, en: Configurations }, detalle: { es: "[archivo] sin datos sensibles", en: "[file] without sensitive data" } }
+- id: movimiento-lateral
+  pregunta: { es: ¿Y si el atacante ya está dentro de tu planta y todo parece normal?, en: What if the attacker is already inside your plant and everything looks normal? }
+  titulo: { es: Detección de movimiento lateral en redes industriales segmentadas, en: Detecting lateral movement in segmented industrial networks }
+  clase: tecnico
+  anio: 2026
+  minutos: 1
+  miniatura: intruso
+  ejemplo: true
+- id: air-gap
+  pregunta: { es: "¿Tu red está aislada de verdad, o solo nadie lo ha comprobado?", en: "Is your network truly isolated, or has nobody checked?" }
+  titulo: { es: Límites del air gap en entornos de control industrial, en: Limits of the air gap in industrial control environments }
+  clase: tecnico
+  anio: 2026
+  minutos: 1
+  miniatura: salto
+  ejemplo: true
+- id: mantenimiento-riesgo
+  pregunta: { es: ¿Cuánto te está costando la máquina que todavía no falla?, en: How much is the machine that has not failed yet costing you? }
+  titulo: { es: Mantenimiento basado en riesgo con datos de CMMS, en: Risk-based maintenance with CMMS data }
+  clase: tecnico
+  anio: 2025
+  minutos: 1
+  miniatura: vibracion
+  ejemplo: true
+- id: parches-continuos
+  pregunta: { es: ¿Quién actualiza un equipo que nunca se puede apagar?, en: Who patches a device that can never be turned off? }
+  titulo: { es: Gestión de parches en sistemas de operación continua, en: Patch management in continuously operating systems }
+  clase: tecnico
+  anio: 2025
+  minutos: 1
+  miniatura: engranaje
+  ejemplo: true
